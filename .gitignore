@@ -5,3 +5,6 @@ dist/
 .DS_Store
 tsconfig.app.tsbuildinfo
 tsconfig.node.tsbuildinfo
+
+# ملفات العرض والفيلم — محلّية، لا تُرفع
+presentation/

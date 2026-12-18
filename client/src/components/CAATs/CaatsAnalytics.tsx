@@ -248,7 +248,7 @@ export function PlannedVsActual({ ops }: { ops: AuditOperation[] }) {
           <Bar dataKey="المخطط" fill="#cbd5e1" radius={[3, 3, 0, 0]} />
           <Bar dataKey="الفعلي" radius={[3, 3, 0, 0]}>
             {data.map((d, i) => (
-              <Cell key={i} fill={d.late ? "#ef4444" : "#1f3864"} stroke={d.late ? "#b91c1c" : "none"} strokeWidth={d.late ? 1.5 : 0} />
+              <Cell key={i} fill={d.late ? "#ef4444" : "#0f2837"} stroke={d.late ? "#b91c1c" : "none"} strokeWidth={d.late ? 1.5 : 0} />
             ))}
           </Bar>
         </BarChart>
@@ -299,11 +299,11 @@ export function TrendForecast({ data }: { data: AuditDataByYear }) {
             formatter={(v) => [metric.isPercent ? `${v}%` : v, metric.label]}
           />
           <Legend wrapperStyle={{ fontSize: 12 }} />
-          <Line type="monotone" dataKey="القيمة" stroke="#1f3864" strokeWidth={2.5} dot={{ r: 3 }} connectNulls />
+          <Line type="monotone" dataKey="القيمة" stroke="#0f2837" strokeWidth={2.5} dot={{ r: 3 }} connectNulls />
           <Line
             type="monotone"
             dataKey="المتوقع"
-            stroke="#c9a94e"
+            stroke="#eb5a3c"
             strokeWidth={2.5}
             strokeDasharray="5 4"
             dot={{ r: 3 }}

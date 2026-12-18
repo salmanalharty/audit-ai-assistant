@@ -94,8 +94,10 @@ function hexToRgb(hex: string) {
   };
 }
 
+// ثوابت القِشرة من اللوحة المعتمدة لوزارة الثقافة.
+// خرائط الحالة والمخاطر أعلاه لا تتبعها: تلك إشارات وظيفية.
 export const BRAND = {
-  navy: "#1f3864",
-  gold: "#c9a94e",
-  canvas: "#f8f9fc",
+  navy: "#0f2837",   // كحلي بترولي · 546 C
+  accent: "#eb5a3c", // مرجاني · 2348 C
+  canvas: "#fbf9f7",
 };

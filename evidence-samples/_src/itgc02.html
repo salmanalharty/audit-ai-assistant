@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>PBC-02 — تقرير حسابات المستخدمين وحالة MFA والحسابات الخاملة</title>
+<link rel="stylesheet" href="_style.css">
+</head>
+<body>
+
+<div class="org">
+  <div class="ar">المملكة العربية السعودية — وزارة الثقافة
+    <span>الإدارة العامة لتقنية المعلومات · إدارة الهوية والصلاحيات</span>
+  </div>
+  <div class="cls">سِرّي — لأغراض المراجعة الداخلية</div>
+</div>
+
+<h1>حزمة الأدلة PBC-02 — حسابات المستخدمين وحالة المصادقة الثنائية والحسابات الخاملة</h1>
+<p class="sub">مُقدَّمة استجابةً لطلب المستندات المسبقة PBC-02 ضمن مهمة «مراجعة أمن التطبيقات والمواقع الإلكترونية 2026» — ورقة العمل ITGC-02</p>
+
+<table class="meta">
+  <tr>
+    <td class="k">مرجع المستند</td><td><span class="mono">IT-SEC-EVD-2026-002</span></td>
+    <td class="k">ورقة العمل</td><td><span class="mono">ITGC-02</span></td>
+  </tr>
+  <tr>
+    <td class="k">النظام الخاضع</td><td>منصة أبدع — خدمة الهوية <span class="mono">abdaa-idp</span> (الإنتاج)</td>
+    <td class="k">مرجع الطلب</td><td><span class="mono">PBC-02</span></td>
+  </tr>
+  <tr>
+    <td class="k">فترة المراجعة</td><td><span class="num">01/01/2026</span> – <span class="num">31/12/2026</span></td>
+    <td class="k">تاريخ لقطة البيانات</td><td><span class="num">05/11/2026</span> — <span class="num">08:40:12</span> (+03)</td>
+  </tr>
+  <tr>
+    <td class="k">مصدر التقرير</td><td><span class="mono">GET /admin/api/v1/identity/accounts?include=mfa,last_login,status</span></td>
+    <td class="k">إجمالي الحسابات</td><td><span class="num">1,214</span> حساباً</td>
+  </tr>
+  <tr>
+    <td class="k">أعدّه</td><td>م. طلال بن ناصر الشمري — رئيس قسم إدارة الهوية</td>
+    <td class="k">راجعه</td><td>م. فهد بن سعد العتيبي — مدير أمن المعلومات</td>
+  </tr>
+</table>
+
+<h2>١. ما تغطّيه هذه الحزمة</h2>
+<p>يتكوّن الضابط الخاضع للاختبار من <strong>شِقّين منفصلين</strong>، وقد جُمع لكلٍّ منهما دليله على حدة:</p>
+<ol>
+  <li><strong>الشقّ الأول — المصادقة الثنائية (MFA):</strong> إعداد المنصة، وتقرير حالة التفعيل لكامل مجتمع الحسابات (<span class="num">1,214</span>)، موزّعاً على فئات المستخدمين. الأقسام ٢ و٣ و٤.</li>
+  <li><strong>الشقّ الثاني — تعطيل الحسابات الخاملة تلقائياً بعد <span class="num">90</span> يوماً:</strong> تقرير الحسابات الخاملة، وعينة <span class="num">25</span> حساباً، وسجل مهمة التعطيل الليلية. الأقسام ٥ و٦ و٧.</li>
+</ol>
+
+<h2>٢. إعداد المصادقة الثنائية في المنصة</h2>
+<p>المسار: <span class="mono">Admin Console › Security › Authentication › Multi-Factor</span> — صُدِّر <span class="num">05/11/2026</span> الساعة <span class="num">08:44:51</span> (+03).</p>
+
+<pre class="cfg">$ GET /admin/api/v1/security/mfa-settings
+HTTP/1.1 200 OK
+X-Export-Timestamp: 2026-11-05T08:44:51+03:00
+{
+  "mfa_enforcement":        "OPTIONAL",      // القيم المتاحة: DISABLED | OPTIONAL | REQUIRED
+  "mfa_required_for_roles": ["PLATFORM_ADMIN"],
+  "available_methods":      ["TOTP_APP", "SMS_OTP"],
+  "grace_period_days":      null,
+  "enrollment_prompt":      "on_login_dismissible",
+  "last_modified":          "2025-03-18T09:12:40+03:00",
+  "last_modified_by":       "t.alshammari",
+  "change_ticket":          "CHG-2025-0219"
+}</pre>
+
+<div class="shot">
+  <div class="bar"><span>Admin Console › Security › Authentication › Multi-Factor</span><span class="mono">abdaa.moc.gov.sa · 05/11/2026 08:44</span></div>
+  <div class="body">
+    <div class="field"><span class="lbl">MFA enforcement</span><span class="val">Optional (user may dismiss)</span></div>
+    <div class="field"><span class="lbl">Mandatory for roles</span><span class="val">PLATFORM_ADMIN only</span></div>
+    <div class="field"><span class="lbl">Available methods</span><span class="val">TOTP app · SMS OTP</span></div>
+    <div class="field"><span class="lbl">Enrollment prompt</span><span class="val">Shown at login — dismissible</span></div>
+  </div>
+</div>
+<p class="cap">لقطة شاشة رقم ١ — إعداد المصادقة الثنائية. الإلزام مقصور على دور <span class="mono">PLATFORM_ADMIN</span>، وهو <strong>اختياري</strong> لبقية الفئات مع إمكانية تخطّي شاشة التسجيل.</p>
+
+<h2>٣. حالة تفعيل MFA — مجتمع الحسابات كاملاً (لا عينة)</h2>
+<p>فُحص التقرير لكامل الحسابات النشطة (<span class="num">1,214</span>) دون أخذ عينة، وفقاً لأساس العينة المحدّد في برنامج المراجعة.</p>
+
+<table class="data">
+  <thead>
+    <tr><th>فئة المستخدم</th><th class="c">عدد الحسابات</th><th class="c">MFA مُفعّلة</th><th class="c">MFA غير مُفعّلة</th><th class="c">نسبة التفعيل</th><th class="c">الإلزام في النظام</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>المسؤولون الإداريون للمنصة (<span class="mono">PLATFORM_ADMIN</span>)</td>
+      <td class="c"><span class="num">18</span></td><td class="c"><span class="num">18</span></td><td class="c ok"><span class="num">0</span></td>
+      <td class="c ok"><span class="num">100.0%</span></td><td class="c ok">إلزامية</td>
+    </tr>
+    <tr>
+      <td>موظفو الوزارة (مستخدمون داخليون)</td>
+      <td class="c"><span class="num">142</span></td><td class="c"><span class="num">131</span></td><td class="c warn"><span class="num">11</span></td>
+      <td class="c warn"><span class="num">92.3%</span></td><td class="c warn">اختيارية</td>
+    </tr>
+    <tr>
+      <td>مقدّمو الطلبات (مستخدمون خارجيون)</td>
+      <td class="c"><span class="num">1,054</span></td><td class="c"><span class="num">632</span></td><td class="c bad"><span class="num">422</span></td>
+      <td class="c bad"><span class="num">60.0%</span></td><td class="c bad">اختيارية</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>الإجمالي</td><td class="c"><span class="num">1,214</span></td><td class="c"><span class="num">781</span></td>
+      <td class="c bad"><span class="num">433</span></td><td class="c"><span class="num">64.3%</span></td><td class="c">—</td>
+    </tr>
+  </tfoot>
+</table>
+
+<div class="note amber">
+  <b>الفجوة المرصودة في الشقّ الأول:</b> <span class="num">433</span> حساباً من <span class="num">1,214</span> (<span class="num">35.7%</span>) تعمل بعامل مصادقة واحد (كلمة المرور فقط)، منها <span class="num">422</span> حساباً خارجياً و<span class="num">11</span> حساباً لموظفي الوزارة. والسبب الفني مباشر: المعامل <span class="mono">mfa_enforcement = OPTIONAL</span> وشاشة التسجيل قابلة للتخطّي، فلا يوجد ما يُلزم المستخدم بالتفعيل.
+  <br><br>
+  وفي المقابل، فئة المسؤولين الإداريين — وهي الأعلى خطورة — مغطّاة بنسبة <b>100%</b> بحكم الإلزام على الدور <span class="mono">PLATFORM_ADMIN</span>.
+</div>
+
+<h2>٤. عينة من الحسابات العاملة بلا مصادقة ثنائية</h2>
+<p>أُدرجت <span class="num">10</span> حسابات توضيحية من إجمالي <span class="num">433</span>، مرتّبة تنازلياً بعدد الطلبات المرتبطة بالحساب.</p>
+
+<table class="data">
+  <thead>
+    <tr><th>#</th><th>معرّف الحساب</th><th>الفئة</th><th class="c">تاريخ الإنشاء</th><th class="c">آخر دخول</th><th class="c">عدد الطلبات</th><th class="c">MFA</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1</td><td><span class="mono">usr-8841</span></td><td>خارجي — منشأة ثقافية</td><td class="c"><span class="num">14/02/2026</span></td><td class="c"><span class="num">04/11/2026</span></td><td class="c"><span class="num">31</span></td><td class="c bad">غير مُفعّلة</td></tr>
+    <tr><td class="c">2</td><td><span class="mono">usr-7210</span></td><td>خارجي — دار نشر</td><td class="c"><span class="num">03/01/2026</span></td><td class="c"><span class="num">02/11/2026</span></td><td class="c"><span class="num">27</span></td><td class="c bad">غير مُفعّلة</td></tr>
+    <tr><td class="c">3</td><td><span class="mono">usr-9033</span></td><td>خارجي — شركة إنتاج</td><td class="c"><span class="num">21/03/2026</span></td><td class="c"><span class="num">05/11/2026</span></td><td class="c"><span class="num">24</span></td><td class="c bad">غير مُفعّلة</td></tr>
+    <tr><td class="c">4</td><td><span class="mono">emp-0417</span></td><td>داخلي — إدارة التراخيص</td><td class="c"><span class="num">09/09/2025</span></td><td class="c"><span class="num">05/11/2026</span></td><td class="c"><span class="num">19</span></td><td class="c bad">غير مُفعّلة</td></tr>
+    <tr><td class="c">5</td><td><span class="mono">usr-6655</span></td><td>خارجي — معرض فني</td><td class="c"><span class="num">17/01/2026</span></td><td class="c"><span class="num">30/10/2026</span></td><td class="c"><span class="num">16</span></td><td class="c bad">غير مُفعّلة</td></tr>
+    <tr><td class="c">6</td><td><span class="mono">emp-0592</span></td><td>داخلي — إدارة المتابعة</td><td class="c"><span class="num">11/06/2025</span></td><td class="c"><span class="num">03/11/2026</span></td><td class="c"><span class="num">14</span></td><td class="c bad">غير مُفعّلة</td></tr>
+    <tr><td class="c">7</td><td><span class="mono">usr-9914</span></td><td>خارجي — فرد</td><td class="c"><span class="num">28/04/2026</span></td><td class="c"><span class="num">01/11/2026</span></td><td class="c"><span class="num">11</span></td><td class="c bad">غير مُفعّلة</td></tr>
+    <tr><td class="c">8</td><td><span class="mono">usr-7408</span></td><td>خارجي — جمعية ثقافية</td><td class="c"><span class="num">06/02/2026</span></td><td class="c"><span class="num">29/10/2026</span></td><td class="c"><span class="num">9</span></td><td class="c bad">غير مُفعّلة</td></tr>
+    <tr><td class="c">9</td><td><span class="mono">emp-0733</span></td><td>داخلي — إدارة الاتصال</td><td class="c"><span class="num">02/02/2026</span></td><td class="c"><span class="num">04/11/2026</span></td><td class="c"><span class="num">7</span></td><td class="c bad">غير مُفعّلة</td></tr>
+    <tr><td class="c">10</td><td><span class="mono">usr-8102</span></td><td>خارجي — فرد</td><td class="c"><span class="num">19/05/2026</span></td><td class="c"><span class="num">27/10/2026</span></td><td class="c"><span class="num">6</span></td><td class="c bad">غير مُفعّلة</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="7">القائمة الكاملة (<span class="num">433</span> حساباً) مُرفقة بملف <span class="mono">mfa-disabled-accounts-20261105.csv</span> — بصمة <span class="mono">SHA-256: 7b19…c4e2</span>.</td></tr>
+  </tfoot>
+</table>
+
+<div class="pb"></div>
+
+<h2>٥. تقرير الحسابات الخاملة لأكثر من ٩٠ يوماً</h2>
+<p>فلتر الاستخراج: <span class="mono">last_login &lt; 2026-08-07</span> (أي <span class="num">90</span> يوماً قبل تاريخ اللقطة) مع <span class="mono">status != DELETED</span>.</p>
+
+<table class="data">
+  <thead>
+    <tr><th>البيان</th><th class="c">العدد</th><th class="c">النسبة من الإجمالي</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>حسابات تجاوز خمولها <span class="num">90</span> يوماً خلال الفترة</td><td class="c"><span class="num">96</span></td><td class="c"><span class="num">7.9%</span></td></tr>
+    <tr><td>منها: عُطِّلت آلياً بواسطة النظام</td><td class="c ok"><span class="num">96</span></td><td class="c ok"><span class="num">100.0%</span></td></tr>
+    <tr><td>منها: لا تزال مفعّلة رغم تجاوز المدة</td><td class="c ok"><span class="num">0</span></td><td class="c ok"><span class="num">0.0%</span></td></tr>
+    <tr><td>حسابات أُعيد تفعيلها بطلب موثّق بعد التعطيل</td><td class="c"><span class="num">4</span></td><td class="c">—</td></tr>
+  </tbody>
+</table>
+
+<h2>٦. عينة ٢٥ حساباً خاملاً — فحص الحالة الفعلية</h2>
+<p>اختيار عشوائي منهجي (<span class="mono">RANDBETWEEN</span> على قائمة الـ <span class="num">96</span>، البذرة موثّقة في ورقة العمل) — <span class="num">25</span> حساباً.</p>
+
+<table class="data">
+  <thead>
+    <tr><th>#</th><th>معرّف الحساب</th><th class="c">آخر دخول</th><th class="c">أيام الخمول عند التعطيل</th><th class="c">تاريخ التعطيل الآلي</th><th class="c">الحالة الحالية</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1</td><td><span class="mono">usr-3017</span></td><td class="c"><span class="num">11/01/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">11/04/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">2</td><td><span class="mono">usr-3188</span></td><td class="c"><span class="num">19/01/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">19/04/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">3</td><td><span class="mono">usr-2904</span></td><td class="c"><span class="num">02/02/2026</span></td><td class="c"><span class="num">91</span></td><td class="c"><span class="num">04/05/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">4</td><td><span class="mono">usr-4452</span></td><td class="c"><span class="num">08/02/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">09/05/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">5</td><td><span class="mono">emp-0218</span></td><td class="c"><span class="num">14/02/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">15/05/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">6</td><td><span class="mono">usr-5071</span></td><td class="c"><span class="num">21/02/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">22/05/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">7</td><td><span class="mono">usr-3755</span></td><td class="c"><span class="num">01/03/2026</span></td><td class="c"><span class="num">91</span></td><td class="c"><span class="num">31/05/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">8</td><td><span class="mono">usr-6190</span></td><td class="c"><span class="num">09/03/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">07/06/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">9</td><td><span class="mono">usr-2846</span></td><td class="c"><span class="num">16/03/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">14/06/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">10</td><td><span class="mono">emp-0355</span></td><td class="c"><span class="num">24/03/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">22/06/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">11</td><td><span class="mono">usr-4903</span></td><td class="c"><span class="num">02/04/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">01/07/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">12</td><td><span class="mono">usr-5528</span></td><td class="c"><span class="num">11/04/2026</span></td><td class="c"><span class="num">91</span></td><td class="c"><span class="num">11/07/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">13</td><td><span class="mono">usr-3362</span></td><td class="c"><span class="num">19/04/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">18/07/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">14</td><td><span class="mono">usr-6744</span></td><td class="c"><span class="num">27/04/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">26/07/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">15</td><td><span class="mono">usr-2231</span></td><td class="c"><span class="num">05/05/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">03/08/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">16</td><td><span class="mono">emp-0601</span></td><td class="c"><span class="num">13/05/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">11/08/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">17</td><td><span class="mono">usr-7019</span></td><td class="c"><span class="num">21/05/2026</span></td><td class="c"><span class="num">91</span></td><td class="c"><span class="num">20/08/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">18</td><td><span class="mono">usr-4116</span></td><td class="c"><span class="num">29/05/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">27/08/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">19</td><td><span class="mono">usr-5890</span></td><td class="c"><span class="num">06/06/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">04/09/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">20</td><td><span class="mono">usr-3441</span></td><td class="c"><span class="num">14/06/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">12/09/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">21</td><td><span class="mono">emp-0488</span></td><td class="c"><span class="num">22/06/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">20/09/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">22</td><td><span class="mono">usr-6307</span></td><td class="c"><span class="num">30/06/2026</span></td><td class="c"><span class="num">91</span></td><td class="c"><span class="num">29/09/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">23</td><td><span class="mono">usr-2578</span></td><td class="c"><span class="num">08/07/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">06/10/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">24</td><td><span class="mono">usr-7862</span></td><td class="c"><span class="num">16/07/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">14/10/2026</span></td><td class="c ok">معطّل</td></tr>
+    <tr><td class="c">25</td><td><span class="mono">usr-4620</span></td><td class="c"><span class="num">24/07/2026</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">22/10/2026</span></td><td class="c ok">معطّل</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="6">حجم العينة: <span class="num">25</span> — المعطّلة آلياً: <span class="num">25</span> (<span class="num">100%</span>) — الاستثناءات: <span class="num">0</span>. مدى التعطيل الفعلي: <span class="num">90</span>–<span class="num">91</span> يوماً من آخر دخول.</td></tr>
+  </tfoot>
+</table>
+
+<h2>٧. سجل مهمة التعطيل التلقائي خلال الفترة</h2>
+<p>المهمة <span class="mono">idle-account-sweep</span> — تعمل يومياً الساعة <span class="num">02:00</span> (+03). استُخرج سجل التنفيذ للفترة <span class="num">01/01/2026</span> – <span class="num">05/11/2026</span>.</p>
+
+<pre class="cfg">$ GET /admin/api/v1/jobs/idle-account-sweep/runs?from=2026-01-01&to=2026-11-05
+HTTP/1.1 200 OK
+X-Export-Timestamp: 2026-11-05T08:52:07+03:00
+{
+  "scheduled_runs":   309,
+  "completed_runs":   309,
+  "failed_runs":      0,
+  "skipped_runs":     0,
+  "accounts_disabled_total": 96,
+  "threshold_days":   90,
+  "sample_last_run": {
+    "run_id":   "sweep-20261105-0200",
+    "started":  "2026-11-05T02:00:03+03:00",
+    "finished": "2026-11-05T02:00:41+03:00",
+    "scanned":  1214,
+    "disabled": 0,
+    "status":   "SUCCESS"
+  }
+}</pre>
+
+<div class="note green">
+  <b>الشقّ الثاني — النتيجة:</b> نفّذت المهمة <span class="num">309</span> دورة من <span class="num">309</span> مُجدولة بلا أي إخفاق، وعُطِّلت <span class="num">96</span> حساباً من <span class="num">96</span> مستحقّاً للتعطيل، وجاءت العينة <span class="num">25/25</span> مطابقة بمدى <span class="num">90</span>–<span class="num">91</span> يوماً. فآلية التعطيل التلقائي تعمل على كامل النطاق وطوال الفترة بلا استثناءات.
+</div>
+
+<div class="note amber">
+  <b>خلاصة الحزمة:</b> الشقّ الثاني من الضابط (تعطيل الخاملة) يعمل كما هو موصوف، والشقّ الأول (المصادقة الثنائية) قائم ويعمل فنياً وبتغطية <span class="num">100%</span> لفئة المسؤولين، <b>لكن نطاقه ناقص</b>: <span class="num">433</span> حساباً (<span class="num">35.7%</span>) تعمل بعامل واحد لأن الإعداد <span class="mono">OPTIONAL</span> لا <span class="mono">REQUIRED</span>، وهو ما يخالف هدف الرقابة النصّ على التطبيق «لجميع الحسابات».
+</div>
+
+<div class="sign">
+  <table>
+    <tr>
+      <td><span class="role">أعدّ الحزمة</span>م. طلال بن ناصر الشمري<br>رئيس قسم إدارة الهوية<div class="line">التوقيع / التاريخ: 05/11/2026</div></td>
+      <td><span class="role">راجعها</span>م. فهد بن سعد العتيبي<br>مدير أمن المعلومات<div class="line">التوقيع / التاريخ: 05/11/2026</div></td>
+      <td><span class="role">استلمها</span>أ. محمد بن علي الدوسري<br>مراجع داخلي — إدارة المراجعة الداخلية<div class="line">التوقيع / التاريخ: 05/11/2026</div></td>
+    </tr>
+  </table>
+</div>
+
+<div class="foot">
+  <span>وزارة الثقافة — الإدارة العامة لتقنية المعلومات</span>
+  <span>IT-SEC-EVD-2026-002 · PBC-02 · ITGC-02</span>
+</div>
+
+</body>
+</html>

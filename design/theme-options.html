@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مِرْقاب — ثلاثة تصاميم مقترحة بهوية وزارة الثقافة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --petrol:#0F2837; --coral:#EB5A3C; --plum:#6E1946; --crimson:#B41932;
+    --amber:#FF9619;  --peach:#FAC39B; --sage:#91B9B4;
+    /* إشارات الحالة — واحدة في التصاميم الثلاثة */
+    --ok:#10B981; --warn:#FF9619; --bad:#B41932; --idle:#94A3B8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+       background:#EDEEF0;color:#0F2837;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 20px 80px}
+  h1{font-size:26px;margin:0 0 6px}
+  .lede{color:#55616B;font-size:14px;line-height:1.9;margin:0 0 28px;max-width:74ch}
+
+  /* ===== شريط اللوحة المعتمدة ===== */
+  .pal{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .sw{flex:1 1 120px;min-width:112px;border-radius:8px;padding:10px 12px;color:#fff;
+      font-size:11px;line-height:1.7}
+  .sw b{display:block;font-size:12.5px}
+  .sw.dark-text{color:#0F2837}
+
+  .note{background:#fff;border-inline-start:4px solid var(--amber);
+        padding:14px 16px;border-radius:8px;font-size:13.5px;line-height:1.9;margin:0 0 34px}
+  .note b{color:var(--crimson)}
+
+  /* ===== بطاقة العرض ===== */
+  .opt{background:#fff;border-radius:14px;overflow:hidden;margin:0 0 34px;
+       box-shadow:0 1px 3px rgba(15,40,55,.12),0 8px 24px rgba(15,40,55,.06)}
+  .opt > header{padding:18px 22px;border-bottom:1px solid #E8EAEC}
+  .opt h2{margin:0 0 4px;font-size:18px}
+  .opt h2 span{font-size:12px;font-weight:500;color:#7A858D;margin-inline-start:8px}
+  .opt p{margin:0;font-size:13px;color:#55616B;line-height:1.85}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .chip{font-size:11px;padding:3px 9px;border-radius:99px;background:#F1F3F4;color:#44515B}
+
+  /* ===== إطار المحاكاة ===== */
+  .mock{display:flex;min-height:430px;font-size:12px}
+  .side{width:172px;flex:none;padding:0;display:flex;flex-direction:column}
+  .brandbar{display:flex;align-items:center;gap:9px;padding:14px 14px;}
+  .brandbar .nm{line-height:1.25}
+  .brandbar .nm b{display:block;font-size:13px;color:#fff}
+  .brandbar .nm i{font-style:normal;font-size:10px;color:rgba(255,255,255,.6)}
+  .nav{padding:10px;display:flex;flex-direction:column;gap:3px}
+  .nav div{padding:7px 10px;border-radius:8px;color:rgba(255,255,255,.72);font-size:11.5px}
+  .main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+  .top .t b{display:block;font-size:13px}
+  .top .t i{font-style:normal;font-size:10.5px;opacity:.7}
+  .pane{flex:1;padding:16px 18px}
+  .ttl{font-size:16px;font-weight:700;margin:0 0 12px}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+  .kpi{padding:11px 12px}
+  .kpi .lab{font-size:10px;opacity:.72;margin-bottom:5px}
+  .kpi .num{font-size:21px;font-weight:700;line-height:1}
+  .kpi .sub{font-size:9.5px;opacity:.6;margin-top:4px}
+
+  table{width:100%;border-collapse:collapse;font-size:10.5px}
+  th{text-align:right;font-weight:600;padding:7px 8px;font-size:10px}
+  td{padding:7px 8px}
+  .bdg{display:inline-block;padding:2px 8px;border-radius:99px;font-size:9.5px;font-weight:600;color:#fff}
+  .b-ok{background:var(--ok)} .b-warn{background:var(--warn)}
+  .b-bad{background:var(--bad)} .b-idle{background:var(--idle)}
+  .late{color:var(--bad);font-weight:700}
+
+  .btns{display:flex;gap:8px;margin-top:14px}
+  .btn{padding:7px 16px;font-size:11.5px;font-weight:600;border:none;cursor:default}
+  .btn2{padding:7px 16px;font-size:11.5px;font-weight:600;background:transparent;cursor:default}
+
+  /* ══════════ ١ — الرسمي ══════════ */
+  .c1 .side{background:var(--petrol)}
+  .c1 .nav div.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600;
+                  box-shadow:inset 3px 0 0 var(--sage)}
+  .c1 .main{background:#F7F8F9}
+  .c1 .top{background:#fff;border-bottom:1px solid #E8EAEC}
+  .c1 .ttl{color:var(--petrol)}
+  .c1 .kpi,.c1 .tbl{background:#fff;border:1px solid #E8EAEC;border-radius:10px}
+  .c1 .kpi .num{color:var(--petrol)}
+  .c1 .tbl{padding:4px 8px 8px}
+  .c1 th{color:#7A858D;border-bottom:1px solid #EDEFF1}
+  .c1 td{border-bottom:1px solid #F3F5F6}
+  .c1 .btn{background:var(--petrol);color:#fff;border-radius:8px}
+  .c1 .btn2{color:var(--petrol);border:1px solid #CFD6DB;border-radius:8px}
+
+  /* ══════════ ٢ — بُنى التراث ══════════ */
+  .c2 .side{background:var(--petrol)}
+  .c2 .nav div.on{background:var(--sage);color:var(--petrol);font-weight:700;border-radius:3px}
+  .c2 .nav div{border-radius:3px}
+  .c2 .main{background:var(--peach)}
+  .c2 .top{background:#fff}
+  .c2 .band{background:var(--petrol);color:#fff;padding:13px 18px;margin:0}
+  .c2 .band .ttl{color:#fff;margin:0;font-size:17px}
+  .c2 .band small{opacity:.75;font-size:10.5px}
+  .c2 .kpi,.c2 .tbl{background:#fff;border-radius:3px}
+  .c2 .kpi .num{color:var(--petrol)}
+  .c2 .tbl{padding:4px 8px 8px}
+  .c2 th{color:var(--petrol);border-bottom:2px solid var(--peach)}
+  .c2 td{border-bottom:1px solid #F2F4F5}
+  .c2 .btn{background:var(--sage);color:var(--petrol);border-radius:3px}
+  .c2 .btn2{color:var(--petrol);border:1.5px solid var(--petrol);border-radius:3px}
+
+  /* ══════════ ٣ — القِشرة الداكنة ══════════ */
+  .c3 .side{background:var(--petrol)}
+  .c3 .nav div.on{background:var(--coral);color:#fff;font-weight:600;border-radius:9px}
+  .c3 .main{background:#FBF9F7}
+  .c3 .top{background:var(--petrol);color:#fff}
+  .c3 .ttl{color:var(--petrol)}
+  .c3 .kpi,.c3 .tbl{background:#fff;border-radius:14px;
+                    box-shadow:0 1px 2px rgba(15,40,55,.08),0 4px 14px rgba(15,40,55,.05)}
+  .c3 .kpi .num{color:var(--petrol)}
+  .c3 .kpi{border-top:3px solid transparent}
+  .c3 .kpi:nth-child(1){border-top-color:var(--coral)}
+  .c3 .kpi:nth-child(2){border-top-color:var(--sage)}
+  .c3 .kpi:nth-child(3){border-top-color:var(--amber)}
+  .c3 .kpi:nth-child(4){border-top-color:var(--plum)}
+  .c3 .tbl{padding:4px 8px 8px}
+  .c3 th{color:#7A858D;border-bottom:1px solid #F0ECE8}
+  .c3 td{border-bottom:1px solid #F7F4F1}
+  .c3 .btn{background:var(--coral);color:#fff;border-radius:9px}
+  .c3 .btn2{color:var(--petrol);border:1px solid #DCD6D0;border-radius:9px}
+
+  @media (max-width:760px){
+    .mock{flex-direction:column}
+    .side{width:100%}
+    .nav{flex-direction:row;overflow-x:auto}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>مِرْقاب — ثلاثة تصاميم مقترحة</h1>
+  <p class="lede">
+    الثلاثة مبنية على اللوحة المعتمدة لوزارة الثقافة، ومستلهَمة من مواقع الهيئات
+    (هيئة التراث والموقع الرئيس للوزارة). الفرق بينها في <strong>القِشرة</strong>:
+    الخلفية والقائمة والترويسة وشكل البطاقات — لا في إشارات البيانات.
+  </p>
+
+  <div class="pal">
+    <div class="sw" style="background:#0F2837"><b>#0F2837</b>كحلي بترولي · 546 C</div>
+    <div class="sw" style="background:#EB5A3C"><b>#EB5A3C</b>مرجاني · 2348 C</div>
+    <div class="sw" style="background:#6E1946"><b>#6E1946</b>عنّابي · 7650 C</div>
+    <div class="sw" style="background:#B41932"><b>#B41932</b>قرمزي · 703 C</div>
+    <div class="sw" style="background:#FF9619"><b>#FF9619</b>كهرماني · 7411 C</div>
+    <div class="sw dark-text" style="background:#FAC39B"><b>#FAC39B</b>خوخي · 2437 C</div>
+    <div class="sw dark-text" style="background:#91B9B4"><b>#91B9B4</b>مريمي · 5503 C</div>
+  </div>
+
+  <div class="note">
+    <b>قرار واحد يلزم حسمه مع مديرك:</b> اللوحة المعتمدة فيها قرمزي للخطر وكهرماني للتحذير —
+    وكلاهما أوضح ممّا نستعمله اليوم. لكن <b>ليس فيها أخضر</b>، والأخضر هو إشارة «مكتمل» المتعارف
+    عليها عالمياً. أبقيتُ الأخضر كما هو في التصاميم الثلاثة، لأن إضعاف إشارة الإنجاز خطأ مهني
+    في نظام مراجعة. البديل إن أصرّت الوزارة على الالتزام الحرفي: المريمي <code>#91B9B4</code>
+    مُعتّماً إلى <code>#4E8C84</code> ليصلح نصاً على أبيض.
+  </div>
+
+  <!-- ══════════════ التصميم ١ ══════════════ -->
+  <section class="opt c1">
+    <header>
+      <h2>١ — الرسمي <span>الأقرب إلى moc.gov.sa</span></h2>
+      <p>أبيض واسع، بطاقات بحدود شعرية وزوايا ٨–١٠px، قائمة جانبية كحلية بترولية،
+         والمريمي شريط رفيع يُعلّم البند النشط. لون قليل ومتعمَّد. الأنسب لمستند رسمي
+         ولعرض يُرفع للإدارة العليا — ومخاطرته أنه هادئ بلا شخصية.</p>
+      <div class="chips"><span class="chip">رسمي ومحافظ</span><span class="chip">أقل تغيير عن الحالي</span><span class="chip">لون قليل</span></div>
+    </header>
+    <div class="mock">
+      <aside class="side">
+        <div class="brandbar">
+          <svg width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#13344A"/><rect x="9" y="25" width="5.5" height="29" rx="2.75" fill="#EB5A3C"/><rect x="16.5" y="19" width="5.5" height="35" rx="2.75" fill="#FF9619"/><rect x="42" y="19" width="5.5" height="35" rx="2.75" fill="#6E1946"/><rect x="49.5" y="25" width="5.5" height="29" rx="2.75" fill="#91B9B4"/><g fill="#FFF"><path d="M25 25.6 L27.33 21 L29.67 25.6 Z"/><path d="M29.67 25.6 L32 21 L34.33 25.6 Z"/><path d="M34.33 25.6 L36.67 21 L39 25.6 Z"/></g><rect x="25" y="25.4" width="14" height="2.8" fill="#FFF"/><path d="M23 54 L25.6 28 L38.4 28 L41 54 Z" fill="#FFF"/><circle cx="32" cy="38" r="3.3" fill="#13344A"/></svg>
+          <span class="nm"><b>مِرْقاب</b><i>مساعد المراجعة</i></span>
+        </div>
+        <nav class="nav">
+          <div class="on">لوحة التحكم</div><div>خطة المراجعة</div><div>تقرير المتابعة</div>
+          <div>الإجراءات التصحيحية</div><div>الوكلاء الأذكياء</div><div>المراجع الذكي</div>
+        </nav>
+      </aside>
+      <div class="main">
+        <div class="top"><span class="t"><b>مِرْقاب</b><i>مساعد المراجعة الداخلية الذكي</i></span>
+          <span style="font-size:10px;opacity:.6">نظام دعم المراجعة والحوكمة ●</span></div>
+        <div class="pane">
+          <div class="ttl">لوحة التحكم</div>
+          <div class="kpis">
+            <div class="kpi"><div class="lab">إجمالي العمليات</div><div class="num">20</div><div class="sub">خطة 2025</div></div>
+            <div class="kpi"><div class="lab">مكتملة</div><div class="num">9</div><div class="sub">45% من الإجمالي</div></div>
+            <div class="kpi"><div class="lab">متأخرة</div><div class="num">7</div><div class="sub">تجاوزت الموعد</div></div>
+            <div class="kpi"><div class="lab">نسبة الإنجاز</div><div class="num">70%</div><div class="sub">+5% عن الربع</div></div>
+          </div>
+          <div class="tbl"><table>
+            <tr><th>المعرّف</th><th>الملاحظة</th><th>الخطر</th><th>أيام التأخّر</th><th>الحالة</th></tr>
+            <tr><td>OBS-2022-163</td><td>عدم الالتزام بالمتطلبات التنظيمية</td><td><span class="bdg b-bad">عالي</span></td><td class="late">1165</td><td><span class="bdg b-bad">متأخرة</span></td></tr>
+            <tr><td>OBS-2025-018</td><td>عدم تفعيل المصادقة الثنائية</td><td><span class="bdg b-warn">متوسط</span></td><td class="late">251</td><td><span class="bdg b-warn">قيد المعالجة</span></td></tr>
+            <tr><td>OBS-2024-077</td><td>ضعف الفصل بين المهام المالية</td><td><span class="bdg b-idle">منخفض</span></td><td>—</td><td><span class="bdg b-ok">مغلقة</span></td></tr>
+          </table></div>
+          <div class="btns"><button class="btn">إصدار التقرير</button><button class="btn2">تصدير Excel</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ التصميم ٢ ══════════════ -->
+  <section class="opt c2">
+    <header>
+      <h2>٢ — بُنى التراث <span>الأقرب إلى heritage.moc.gov.sa</span></h2>
+      <p>خلفية خوخية ممتدّة، وشريط كحلي بترولي يحمل عنوان الصفحة بخط أبيض عريض،
+         وبطاقات بيضاء بزوايا شبه قائمة (٣px)، والمريمي لون الأزرار. هذا أوضح الثلاثة
+         انتماءً لعائلة مواقع الوزارة — ومخاطرته أن الخلفية الملوّنة تُتعب العين في
+         جلسة عمل طويلة أمام الجداول.</p>
+      <div class="chips"><span class="chip">الأقرب لهوية الهيئات</span><span class="chip">الأجرأ بصرياً</span><span class="chip">زوايا حادّة</span></div>
+    </header>
+    <div class="mock">
+      <aside class="side">
+        <div class="brandbar">
+          <svg width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="4" fill="#13344A"/><rect x="9" y="25" width="5.5" height="29" fill="#EB5A3C"/><rect x="16.5" y="19" width="5.5" height="35" fill="#FF9619"/><rect x="42" y="19" width="5.5" height="35" fill="#6E1946"/><rect x="49.5" y="25" width="5.5" height="29" fill="#91B9B4"/><g fill="#FFF"><path d="M25 25.6 L27.33 21 L29.67 25.6 Z"/><path d="M29.67 25.6 L32 21 L34.33 25.6 Z"/><path d="M34.33 25.6 L36.67 21 L39 25.6 Z"/></g><rect x="25" y="25.4" width="14" height="2.8" fill="#FFF"/><path d="M23 54 L25.6 28 L38.4 28 L41 54 Z" fill="#FFF"/><circle cx="32" cy="38" r="3.3" fill="#13344A"/></svg>
+          <span class="nm"><b>مِرْقاب</b><i>مساعد المراجعة</i></span>
+        </div>
+        <nav class="nav">
+          <div class="on">لوحة التحكم</div><div>خطة المراجعة</div><div>تقرير المتابعة</div>
+          <div>الإجراءات التصحيحية</div><div>الوكلاء الأذكياء</div><div>المراجع الذكي</div>
+        </nav>
+      </aside>
+      <div class="main">
+        <div class="top"><span class="t"><b>مِرْقاب</b><i>مساعد المراجعة الداخلية الذكي</i></span>
+          <span style="font-size:10px;opacity:.6">نظام دعم المراجعة والحوكمة ●</span></div>
+        <div class="band"><div class="ttl">لوحة التحكم</div><small>نظرة شاملة على خطة المراجعة لسنة 2025</small></div>
+        <div class="pane">
+          <div class="kpis">
+            <div class="kpi"><div class="lab">إجمالي العمليات</div><div class="num">20</div><div class="sub">خطة 2025</div></div>
+            <div class="kpi"><div class="lab">مكتملة</div><div class="num">9</div><div class="sub">45% من الإجمالي</div></div>
+            <div class="kpi"><div class="lab">متأخرة</div><div class="num">7</div><div class="sub">تجاوزت الموعد</div></div>
+            <div class="kpi"><div class="lab">نسبة الإنجاز</div><div class="num">70%</div><div class="sub">+5% عن الربع</div></div>
+          </div>
+          <div class="tbl"><table>
+            <tr><th>المعرّف</th><th>الملاحظة</th><th>الخطر</th><th>أيام التأخّر</th><th>الحالة</th></tr>
+            <tr><td>OBS-2022-163</td><td>عدم الالتزام بالمتطلبات التنظيمية</td><td><span class="bdg b-bad">عالي</span></td><td class="late">1165</td><td><span class="bdg b-bad">متأخرة</span></td></tr>
+            <tr><td>OBS-2025-018</td><td>عدم تفعيل المصادقة الثنائية</td><td><span class="bdg b-warn">متوسط</span></td><td class="late">251</td><td><span class="bdg b-warn">قيد المعالجة</span></td></tr>
+            <tr><td>OBS-2024-077</td><td>ضعف الفصل بين المهام المالية</td><td><span class="bdg b-idle">منخفض</span></td><td>—</td><td><span class="bdg b-ok">مغلقة</span></td></tr>
+          </table></div>
+          <div class="btns"><button class="btn">إصدار التقرير</button><button class="btn2">تصدير Excel</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ التصميم ٣ ══════════════ -->
+  <section class="opt c3">
+    <header>
+      <h2>٣ — القِشرة الداكنة <span>هوية الوزارة بروح منصّة تحليلية</span></h2>
+      <p>القائمة والترويسة كتلة كحلية بترولية واحدة متّصلة، والمحتوى على أبيض دافئ،
+         والمرجاني لون واحد للفعل والبند النشط. كل بطاقة مؤشّر يعلوها خيط بلون من اللوحة.
+         الأنسب للاستعمال اليومي الطويل ولإبراز الأرقام — ومخاطرته أنه الأبعد شكلاً عن
+         مواقع الوزارة العامة وإن التزم ألوانها.</p>
+      <div class="chips"><span class="chip">الأفضل للعمل اليومي</span><span class="chip">الأرقام تبرز</span><span class="chip">مرجاني لون الفعل</span></div>
+    </header>
+    <div class="mock">
+      <aside class="side">
+        <div class="brandbar">
+          <svg width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#13344A"/><rect x="9" y="25" width="5.5" height="29" rx="2.75" fill="#EB5A3C"/><rect x="16.5" y="19" width="5.5" height="35" rx="2.75" fill="#FF9619"/><rect x="42" y="19" width="5.5" height="35" rx="2.75" fill="#6E1946"/><rect x="49.5" y="25" width="5.5" height="29" rx="2.75" fill="#91B9B4"/><g fill="#FFF"><path d="M25 25.6 L27.33 21 L29.67 25.6 Z"/><path d="M29.67 25.6 L32 21 L34.33 25.6 Z"/><path d="M34.33 25.6 L36.67 21 L39 25.6 Z"/></g><rect x="25" y="25.4" width="14" height="2.8" fill="#FFF"/><path d="M23 54 L25.6 28 L38.4 28 L41 54 Z" fill="#FFF"/><circle cx="32" cy="38" r="3.3" fill="#13344A"/></svg>
+          <span class="nm"><b>مِرْقاب</b><i>مساعد المراجعة</i></span>
+        </div>
+        <nav class="nav">
+          <div class="on">لوحة التحكم</div><div>خطة المراجعة</div><div>تقرير المتابعة</div>
+          <div>الإجراءات التصحيحية</div><div>الوكلاء الأذكياء</div><div>المراجع الذكي</div>
+        </nav>
+      </aside>
+      <div class="main">
+        <div class="top"><span class="t"><b>مِرْقاب</b><i style="color:rgba(255,255,255,.65)">مساعد المراجعة الداخلية الذكي</i></span>
+          <span style="font-size:10px;color:rgba(255,255,255,.6)">نظام دعم المراجعة والحوكمة ●</span></div>
+        <div class="pane">
+          <div class="ttl">لوحة التحكم</div>
+          <div class="kpis">
+            <div class="kpi"><div class="lab">إجمالي العمليات</div><div class="num">20</div><div class="sub">خطة 2025</div></div>
+            <div class="kpi"><div class="lab">مكتملة</div><div class="num">9</div><div class="sub">45% من الإجمالي</div></div>
+            <div class="kpi"><div class="lab">متأخرة</div><div class="num">7</div><div class="sub">تجاوزت الموعد</div></div>
+            <div class="kpi"><div class="lab">نسبة الإنجاز</div><div class="num">70%</div><div class="sub">+5% عن الربع</div></div>
+          </div>
+          <div class="tbl"><table>
+            <tr><th>المعرّف</th><th>الملاحظة</th><th>الخطر</th><th>أيام التأخّر</th><th>الحالة</th></tr>
+            <tr><td>OBS-2022-163</td><td>عدم الالتزام بالمتطلبات التنظيمية</td><td><span class="bdg b-bad">عالي</span></td><td class="late">1165</td><td><span class="bdg b-bad">متأخرة</span></td></tr>
+            <tr><td>OBS-2025-018</td><td>عدم تفعيل المصادقة الثنائية</td><td><span class="bdg b-warn">متوسط</span></td><td class="late">251</td><td><span class="bdg b-warn">قيد المعالجة</span></td></tr>
+            <tr><td>OBS-2024-077</td><td>ضعف الفصل بين المهام المالية</td><td><span class="bdg b-idle">منخفض</span></td><td>—</td><td><span class="bdg b-ok">مغلقة</span></td></tr>
+          </table></div>
+          <div class="btns"><button class="btn">إصدار التقرير</button><button class="btn2">تصدير Excel</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="lede" style="margin-top:4px">
+    لاحظ أن ألوان الخطر والحالة <strong>واحدة في الثلاثة</strong> عن عمد: الاختيار بينها
+    اختيار قِشرة لا اختيار إشارات. أمّا شعار مِرْقاب فأُعيد تلوينه في الثلاثة بألوان اللوحة
+    المعتمدة بدل الألوان الترابية السابقة.
+  </p>
+
+</div>
+</body>
+</html>

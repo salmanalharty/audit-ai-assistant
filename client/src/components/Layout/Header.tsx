@@ -1,15 +1,13 @@
-import { Sparkles } from "lucide-react";
+import { Logo } from "./Logo";
 
 export function Header() {
   return (
     <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30">
       <div className="flex items-center gap-2.5">
-        <div className="md:hidden w-8 h-8 rounded-lg bg-navy flex items-center justify-center text-gold">
-          <Sparkles size={16} />
-        </div>
+        <Logo size={42} className="md:hidden" />
         <div>
           <h1 className="font-bold text-navy text-lg leading-tight">
-            Audit AI Assistant
+            مِرْقاب
           </h1>
           <p className="text-[11px] text-slate-500 hidden sm:block">
             مساعد المراجعة الداخلية الذكي

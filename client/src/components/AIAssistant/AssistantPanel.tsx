@@ -114,7 +114,7 @@ export function AssistantPanel() {
           onClick={() => setOpen(true)}
           className="fixed bottom-20 md:bottom-6 left-4 md:left-6 z-50 flex items-center gap-2 bg-navy text-white px-4 py-3 rounded-full shadow-lg hover:bg-navy-700 transition-colors"
         >
-          <Sparkles size={18} className="text-gold" />
+          <Sparkles size={18} className="text-accent" />
           <span className="text-sm font-medium">المساعد الذكي</span>
         </button>
       )}
@@ -125,7 +125,7 @@ export function AssistantPanel() {
           {/* رأس */}
           <div className="flex items-center justify-between px-4 py-3 bg-navy text-white md:rounded-t-2xl">
             <div className="flex items-center gap-2">
-              <Sparkles size={18} className="text-gold" />
+              <Sparkles size={18} className="text-accent" />
               <span className="font-semibold">المساعد الذكي</span>
             </div>
             <button onClick={() => setOpen(false)} className="hover:bg-white/15 rounded-lg p-1">

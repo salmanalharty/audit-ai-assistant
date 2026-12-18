@@ -154,7 +154,7 @@ export function ActionDialog({
                 type="checkbox"
                 checked={withEmail}
                 onChange={(e) => setWithEmail(e.target.checked)}
-                className="w-4 h-4 mt-0.5 accent-[#1f3864] cursor-pointer"
+                className="w-4 h-4 mt-0.5 accent-[#0f2837] cursor-pointer"
               />
               <span>
                 <span className="inline-flex items-center gap-1.5 font-medium">

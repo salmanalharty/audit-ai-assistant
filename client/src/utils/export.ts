@@ -54,11 +54,11 @@ export function exportToPDF(ops: AuditOperation[], year: number) {
   <title>تقرير خطة المراجعة ${year}</title>
   <style>
     body{font-family:'IBM Plex Sans Arabic',Arial,sans-serif;padding:24px;color:#1e293b}
-    h1{color:#1f3864;font-size:20px;margin-bottom:4px}
+    h1{color:#0f2837;font-size:20px;margin-bottom:4px}
     .sub{color:#64748b;font-size:12px;margin-bottom:16px}
     table{width:100%;border-collapse:collapse;font-size:11px}
     th,td{border:1px solid #cbd5e1;padding:5px 6px;text-align:right}
-    th{background:#1f3864;color:#fff}
+    th{background:#0f2837;color:#fff}
     tr:nth-child(even){background:#f1f5f9}
   </style></head><body>
     <h1>تقرير خطة المراجعة الداخلية — ${year}</h1>

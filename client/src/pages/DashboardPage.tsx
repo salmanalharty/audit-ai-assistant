@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import {
   CheckCircle2,
   Loader2,
@@ -9,8 +9,11 @@ import {
   TimerOff,
   Layers,
   CalendarRange,
+  Microscope,
+  ShieldCheck,
 } from "lucide-react";
 import { useAuditStore, selectYearOps, applyFilters } from "../store/auditStore";
+import { useActionsStore } from "../store/actionsStore";
 import { kpiSummary, ratio, lateOps } from "../utils/calculations";
 import { Card } from "../components/common/Card";
 import { KpiCard } from "../components/common/KpiCard";
@@ -28,6 +31,8 @@ import {
 import { RiskHeatMap } from "../components/Dashboard/RiskHeatMap";
 import { SmartAlerts } from "../components/Dashboard/SmartAlerts";
 import { RecentAuditsTable } from "../components/Dashboard/RecentAuditsTable";
+import { InvestigatorPanel } from "../components/Agents/InvestigatorPanel";
+import { Hint } from "../components/CAATs/CaatsAnalytics";
 
 export default function DashboardPage() {
   const data = useAuditStore((s) => s.data);
@@ -44,6 +49,12 @@ export default function DashboardPage() {
     [yearOps, type, status, quarter, search]
   );
   const k = useMemo(() => kpiSummary(ops), [ops]);
+  // الوكيل الاستقصائي يقرأ الملاحظات المستوردة أيضاً، وترطيب المخزن
+  // يتم لكل صفحة على حدة — فبدونه يرى الوكيل بياناتٍ ناقصة بصمت.
+  const hydrateActions = useActionsStore((s) => s.hydrate);
+  useEffect(() => {
+    void hydrateActions();
+  }, [hydrateActions]);
   const lateCount = useMemo(() => lateOps(ops).length, [ops]);
 
   if (loading || !data) return <PageSkeleton />;
@@ -63,7 +74,7 @@ export default function DashboardPage() {
 
       {/* بطاقات المؤشرات */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-        <KpiCard label="نسبة الإنجاز الإجمالية">
+        <KpiCard label="نسبة الإنجاز الإجمالية" stripe="#eb5a3c">
           <ProgressRing value={k.overall} />
         </KpiCard>
         <KpiCard
@@ -95,6 +106,23 @@ export default function DashboardPage() {
           accent="#ef4444"
         />
       </div>
+
+      {/* وكيل التحليل الاستقصائي */}
+      <Card title="وكيل التحليل الاستقصائي" icon={<Microscope size={16} />}>
+        <Hint>
+          اطرح سؤالاً مفتوحاً لا إجابة جاهزة له. يبدأ الوكيل بصورة عامة، يكوّن فرضية، يختبرها
+          بالبيانات، ويتراجع عنها إن نفتها — ثم يخرج بمذكرة تحليل مع مستوى الثقة.
+        </Hint>
+        <div className="flex items-start gap-2.5 text-xs text-slate-600 bg-navy-50/60 border border-navy/10 rounded-xl px-4 py-3 mb-4">
+          <ShieldCheck size={15} className="text-navy shrink-0 mt-0.5" />
+          <p className="leading-relaxed">
+            <strong>أدوات الوكيل هي دوال الحساب نفسها التي تبني هذه اللوحة.</strong> فلا يستطيع
+            إنتاج رقم تخالفه الشاشة، ولا يحسب شيئاً بنفسه. كل خطوة يخطوها تظهر أمامك لحظة حدوثها،
+            فيبقى مسار استدلاله قابلاً للمراجعة — وهذا شرط قبول الذكاء الاصطناعي في بيئة المراجعة.
+          </p>
+        </div>
+        <InvestigatorPanel />
+      </Card>
 
       {/* الرسوم */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">

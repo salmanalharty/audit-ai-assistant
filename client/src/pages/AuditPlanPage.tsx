@@ -1,5 +1,13 @@
 import { useState, useMemo } from "react";
-import { Search, RotateCcw, FileSpreadsheet, FileText, Table2, CalendarRange } from "lucide-react";
+import {
+  Search,
+  RotateCcw,
+  FileSpreadsheet,
+  FileText,
+  Table2,
+  CalendarRange,
+  Bot,
+} from "lucide-react";
 import { useAuditStore, selectYearOps, applyFilters } from "../store/auditStore";
 import type {
   TypeFilter,
@@ -23,6 +31,8 @@ import { PageSkeleton } from "../components/common/Skeleton";
 import { DataTable } from "../components/AuditTable/DataTable";
 import { TimelineView } from "../components/AuditTable/TimelineView";
 import { exportToExcel, exportToPDF } from "../utils/export";
+import { Hint } from "../components/CAATs/CaatsAnalytics";
+import { PlannerPanel } from "../components/Plan/PlannerPanel";
 
 export default function AuditPlanPage() {
   const data = useAuditStore((s) => s.data);
@@ -65,6 +75,17 @@ export default function AuditPlanPage() {
           </button>
         </div>
       </div>
+
+      {/* وكيل تخطيط المراجعة القائم على المخاطر */}
+      <Card title="وكيل تخطيط المراجعة القائم على المخاطر" icon={<Bot size={16} />}>
+        <Hint>
+          يقرأ أداء السنوات السابقة وملفات مخاطر الإدارات وفجوات التغطية، يصوغ مسودة خطة، ثم{" "}
+          <strong>يفحص مسودته بنفسه</strong> مقابل الطاقة المتاحة وتوزيع الأنواع وتغطية الإدارات
+          عالية المخاطر — ويعيد الصياغة حتى تجتاز. الخطة <strong>مقترحة للاعتماد</strong> ولا
+          تُعدِّل ملف الخطة الأصلي.
+        </Hint>
+        <PlannerPanel />
+      </Card>
 
       {/* الفلاتر */}
       <Card>

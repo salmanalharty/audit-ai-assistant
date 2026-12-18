@@ -26,9 +26,10 @@ import {
   downloadEml,
   mailtoUrl,
 } from "../../utils/emailTemplates";
+import type { SendStatus } from "../../services/mailApi";
 import {
+  fetchSendStatus,
   getMailToken,
-  isSendingEnabled,
   sendEmail,
   setMailToken,
 } from "../../services/mailApi";
@@ -52,7 +53,7 @@ export function EmailDraftModal({
   const [copied, setCopied] = useState(false);
 
   // الإرسال الفعلي: معطّل ما لم يُهيَّأ على الخادم (انظر api/send-email.js)
-  const [sendEnabled, setSendEnabled] = useState(false);
+  const [sendStatus, setSendStatus] = useState<SendStatus | null>(null);
   const [askToken, setAskToken] = useState(false);
   const [token, setToken] = useState("");
   const [sending, setSending] = useState(false);
@@ -60,7 +61,7 @@ export function EmailDraftModal({
 
   useEffect(() => {
     let alive = true;
-    void isSendingEnabled().then((on) => alive && setSendEnabled(on));
+    void fetchSendStatus().then((s) => alive && setSendStatus(s));
     return () => {
       alive = false;
     };
@@ -102,13 +103,11 @@ export function EmailDraftModal({
   }
 
   async function send() {
+    // الرمز مطلوب على النشر العام فقط — الخادم المحلي يرسل بلا رمز
+    const needsToken = sendStatus?.requiresToken ?? false;
     const saved = token || getMailToken();
-    if (!saved) {
+    if (needsToken && !saved) {
       setAskToken(true);
-      return;
-    }
-    if (!active.recipientEmail) {
-      setAiError("لا يوجد بريد إلكتروني لهذا المستلم.");
       return;
     }
 
@@ -120,10 +119,12 @@ export function EmailDraftModal({
           to: active.recipientEmail,
           subject: active.subject,
           html: draftHtml(kind, active),
+          intendedTo: active.recipientEmail,
+          intendedName: active.recipientName,
         },
-        saved
+        needsToken ? saved : undefined
       );
-      setMailToken(saved);
+      if (needsToken) setMailToken(saved);
       setAskToken(false);
       setSentKeys((prev) => new Set(prev).add(active.key));
     } catch (e) {
@@ -222,7 +223,7 @@ export function EmailDraftModal({
               disabled={polishing}
               className="flex items-center gap-1.5 text-xs font-medium bg-navy text-white px-3 py-2 rounded-lg hover:bg-navy-700 disabled:opacity-60"
             >
-              {polishing ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} className="text-gold" />}
+              {polishing ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} className="text-accent" />}
               {polishing ? "جارٍ التحسين…" : "حسِّن الصياغة بالذكاء الاصطناعي"}
             </button>
           </div>
@@ -265,11 +266,18 @@ export function EmailDraftModal({
           </label>
         </div>
 
+        {sendStatus?.enabled && sendStatus.to && (
+          <p className="px-5 py-2 text-[11px] text-emerald-800 bg-emerald-50/70 border-t border-emerald-200">
+            الإرسال الفعلي يذهب إلى <strong dir="ltr">{sendStatus.to}</strong> — واسم المستلم
+            الأصلي يظهر في أعلى الرسالة.
+          </p>
+        )}
+
         {askToken && (
-          <div className="px-5 py-3 border-t border-slate-200 bg-gold/5">
+          <div className="px-5 py-3 border-t border-slate-200 bg-accent/5">
             <label className="block">
               <span className="flex items-center gap-1.5 text-xs text-slate-600 mb-1">
-                <KeyRound size={13} className="text-gold-600" />
+                <KeyRound size={13} className="text-accent-600" />
                 رمز الإرسال — يلزم لأن الموقع عام بلا تسجيل دخول
               </span>
               <div className="flex items-center gap-2">
@@ -279,13 +287,13 @@ export function EmailDraftModal({
                   onChange={(e) => setToken(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && void send()}
                   placeholder="أدخل الرمز ثم اضغط إرسال"
-                  className="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold/40"
+                  className="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40"
                   dir="ltr"
                 />
                 <button
                   onClick={() => void send()}
                   disabled={!token || sending}
-                  className="text-sm bg-gold-600 text-white px-3 py-2 rounded-lg hover:brightness-110 disabled:opacity-50"
+                  className="text-sm bg-accent-600 text-white px-3 py-2 rounded-lg hover:brightness-110 disabled:opacity-50"
                 >
                   تأكيد
                 </button>
@@ -315,14 +323,14 @@ export function EmailDraftModal({
             >
               <Mail size={15} /> فتح في البريد
             </a>
-            {sendEnabled && (
+            {sendStatus?.enabled && (
               <button
                 onClick={() => void send()}
                 disabled={sending || sentKeys.has(active.key)}
                 className={`flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg ${
                   sentKeys.has(active.key)
                     ? "bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-default"
-                    : "bg-gold-600 text-white hover:brightness-110 disabled:opacity-60"
+                    : "bg-accent-600 text-white hover:brightness-110 disabled:opacity-60"
                 }`}
               >
                 {sending ? (

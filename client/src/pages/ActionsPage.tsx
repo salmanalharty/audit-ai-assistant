@@ -17,6 +17,7 @@ import {
   Database,
   FileScan,
   Users,
+  Bot,
 } from "lucide-react";
 import { useAuditStore } from "../store/auditStore";
 import { useActionsStore } from "../store/actionsStore";
@@ -44,6 +45,7 @@ import { EvidenceModal } from "../components/Actions/EvidenceModal";
 import { SuggestionsPanel } from "../components/Actions/SuggestionsPanel";
 import { ActivityLog } from "../components/Actions/ActivityLog";
 import { DigestPanel } from "../components/Actions/DigestPanel";
+import { AgentPanel } from "../components/Actions/AgentPanel";
 
 export default function ActionsPage() {
   const loading = useAuditStore((s) => s.loading);
@@ -215,7 +217,7 @@ export default function ActionsPage() {
       {/* العنوان */}
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2">
-          <ListChecks size={22} className="text-gold" />
+          <ListChecks size={22} className="text-accent" />
           <div>
             <h2 className="text-xl font-bold text-navy">الإجراءات التصحيحية</h2>
             <p className="text-sm text-slate-500">
@@ -334,7 +336,7 @@ export default function ActionsPage() {
           label="إجمالي الإجراءات التصحيحية"
           value={k.total}
           icon={<ClipboardCheck />}
-          accent="#1f3864"
+          accent="#0f2837"
         />
         <KpiCard label="قيد التنفيذ" value={k.inProgress} icon={<Activity />} accent="#3b82f6" />
         <KpiCard
@@ -376,6 +378,16 @@ export default function ActionsPage() {
           accent="#b91c1c"
         />
       </div>
+
+      {/* الوكيل التلقائي */}
+      <Card title="الوكيل التلقائي للمتابعة" icon={<Bot size={16} />}>
+        <Hint>
+          يحسب المستحق والمتأخر بقواعد حتمية، ويجمّعه حسب المسؤول، ويصوغ الرسالة، ثم{" "}
+          <strong>يرسلها فعلياً بلا مراجعة لكل رسالة</strong>. يعمل من الخادم المحلي فقط، وكل
+          رسالة تذهب إلى عنوان واحد مقفول يظهر أدناه.
+        </Hint>
+        <AgentPanel rows={rows} />
+      </Card>
 
       {/* استخراج الملاحظات من تقرير PDF */}
       <Card title="استخراج الملاحظات من تقرير مراجعة (PDF)" icon={<FileScan size={16} />}>

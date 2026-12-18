@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>PBC-01 — سياسة كلمات المرور وإعدادات منصة أبدع</title>
+<link rel="stylesheet" href="_style.css">
+</head>
+<body>
+
+<div class="org">
+  <div class="ar">المملكة العربية السعودية — وزارة الثقافة
+    <span>الإدارة العامة لتقنية المعلومات · إدارة أمن المعلومات</span>
+  </div>
+  <div class="cls">سِرّي — لأغراض المراجعة الداخلية</div>
+</div>
+
+<h1>حزمة الأدلة PBC-01 — سياسة كلمات المرور وإعدادات منصة أبدع</h1>
+<p class="sub">مُقدَّمة استجابةً لطلب المستندات المسبقة PBC-01 الصادر عن إدارة المراجعة الداخلية ضمن مهمة «مراجعة أمن التطبيقات والمواقع الإلكترونية 2026» — ورقة العمل ITGC-01</p>
+
+<table class="meta">
+  <tr>
+    <td class="k">مرجع المستند</td><td><span class="mono">IT-SEC-EVD-2026-001</span></td>
+    <td class="k">ورقة العمل</td><td><span class="mono">ITGC-01</span></td>
+  </tr>
+  <tr>
+    <td class="k">النظام الخاضع</td><td>منصة أبدع للتراخيص الثقافية — بيئة الإنتاج <span class="mono">abdaa.moc.gov.sa</span></td>
+    <td class="k">مرجع الطلب</td><td><span class="mono">PBC-01</span></td>
+  </tr>
+  <tr>
+    <td class="k">فترة المراجعة</td><td><span class="num">01/01/2026</span> – <span class="num">31/12/2026</span></td>
+    <td class="k">فترة الأدلة المُغطّاة</td><td><span class="num">01/01/2026</span> – <span class="num">05/11/2026</span> (تاريخ قطع العمل الميداني)</td>
+  </tr>
+  <tr>
+    <td class="k">تاريخ التصدير</td><td><span class="num">05/11/2026</span> — <span class="num">10:18</span> (+03)</td>
+    <td class="k">أعدّه</td><td>م. فهد بن سعد العتيبي — مدير أمن المعلومات</td>
+  </tr>
+  <tr>
+    <td class="k">عدد الصفحات</td><td><span class="num">4</span></td>
+    <td class="k">راجعه واعتمده</td><td>أ. نورة بنت عبدالله القحطاني — مدير إدارة التطبيقات</td>
+  </tr>
+</table>
+
+<h2>١. نطاق هذه الحزمة ومنهج جمعها</h2>
+<p>تغطّي هذه الحزمة ضابط سياسة كلمات المرور المُطبَّق آلياً على منصة أبدع، وتشمل أربعة مكوّنات: نصّ السياسة المعتمدة، وتصدير الإعدادات الفعلية من لوحة التحكم، وسجل تغييرات الإعداد خلال الفترة، ونتائج اختبار فعلي أُجري بحضور مراجع إدارة المراجعة الداخلية بتاريخ <span class="num">03/11/2026</span>.</p>
+<p>جُمعت الأدلة مباشرةً من بيئة الإنتاج بصلاحية قراءة مؤقتة مُنحت للمراجع (تذكرة <span class="mono">ACC-2026-4417</span>)، وتم تصدير كل لقطة بطابعها الزمني الأصلي من النظام دون تحرير.</p>
+
+<h2>٢. سياسة كلمات المرور المعتمدة — مقتطف حرفي</h2>
+<p>الوثيقة: <strong>سياسة التحكم في الوصول وإدارة كلمات المرور</strong> — رقم <span class="mono">MOC-ISP-004</span>، الإصدار <span class="num">2.1</span>، معتمدة من لجنة أمن المعلومات بتاريخ <span class="num">12/11/2024</span>، سارية حتى <span class="num">12/11/2027</span>.</p>
+
+<blockquote class="policy">
+  <p><strong>البند 6-3: متطلبات تركيب كلمة المرور.</strong> يجب أن تُطبَّق المتطلبات الآتية آلياً على جميع حسابات المستخدمين دون استثناء، ولا يُقبل تطبيقها إجرائياً أو بالتوعية وحدها:</p>
+  <p>أ) ألّا يقلّ طول كلمة المرور عن <strong>ثمانية (8) أحرف</strong>.</p>
+  <p>ب) أن تتضمّن <strong>حرفاً كبيراً وحرفاً صغيراً ورقماً ورمزاً خاصاً</strong> على الأقل.</p>
+  <p>ج) أن يَمنع النظام <strong>إعادة استخدام آخر خمس (5) كلمات مرور</strong> للحساب نفسه.</p>
+  <p>د) أن تنتهي صلاحية كلمة المرور بعد <strong>تسعين (90) يوماً</strong> من آخر تغيير.</p>
+  <p>هـ) أن تُرفض كلمات المرور الواردة في <strong>قائمة الكلمات الشائعة المحظورة</strong> المحدَّثة من الجهة المختصة.</p>
+  <p>و) أن يُقفل الحساب مؤقتاً بعد <strong>خمس (5) محاولات دخول فاشلة</strong> متتالية.</p>
+</blockquote>
+
+<h2>٣. تصدير الإعدادات الفعلية من لوحة تحكم المنصة</h2>
+<p>المسار: <span class="mono">Admin Console › Security › Authentication › Password Policy</span> — صُدِّر بصيغة JSON عبر <span class="mono">GET /admin/api/v1/security/password-policy</span> بتاريخ <span class="num">05/11/2026</span> الساعة <span class="num">10:18:04</span> (+03).</p>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th>#</th><th>المعامل في النظام</th><th class="c">القيمة المضبوطة فعلاً</th><th class="c">متطلب السياسة (MOC-ISP-004)</th><th class="c">المطابقة</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1</td><td><span class="mono">minimum_length</span></td><td class="c"><span class="num">8</span></td><td class="c"><span class="num">8</span> — البند 6-3 (أ)</td><td class="c ok">مطابق</td></tr>
+    <tr><td class="c">2</td><td><span class="mono">require_uppercase</span></td><td class="c"><span class="mono">true</span></td><td class="c">مطلوب — 6-3 (ب)</td><td class="c ok">مطابق</td></tr>
+    <tr><td class="c">3</td><td><span class="mono">require_lowercase</span></td><td class="c"><span class="mono">true</span></td><td class="c">مطلوب — 6-3 (ب)</td><td class="c ok">مطابق</td></tr>
+    <tr><td class="c">4</td><td><span class="mono">require_digit</span></td><td class="c"><span class="mono">true</span></td><td class="c">مطلوب — 6-3 (ب)</td><td class="c ok">مطابق</td></tr>
+    <tr><td class="c">5</td><td><span class="mono">require_symbol</span></td><td class="c"><span class="mono">true</span></td><td class="c">مطلوب — 6-3 (ب)</td><td class="c ok">مطابق</td></tr>
+    <tr><td class="c">6</td><td><span class="mono">password_history_depth</span></td><td class="c"><span class="num">5</span></td><td class="c"><span class="num">5</span> — البند 6-3 (ج)</td><td class="c ok">مطابق</td></tr>
+    <tr><td class="c">7</td><td><span class="mono">max_age_days</span></td><td class="c"><span class="num">90</span></td><td class="c"><span class="num">90</span> — البند 6-3 (د)</td><td class="c ok">مطابق</td></tr>
+    <tr><td class="c">8</td><td><span class="mono">blocklist_enabled</span></td><td class="c"><span class="mono">true</span></td><td class="c">مُفعّلة — 6-3 (هـ)</td><td class="c ok">مطابق</td></tr>
+    <tr><td class="c">9</td><td><span class="mono">blocklist_entries</span></td><td class="c"><span class="num">14,382</span> مدخلاً</td><td class="c">قائمة محدَّثة</td><td class="c ok">مطابق</td></tr>
+    <tr><td class="c">10</td><td><span class="mono">lockout_threshold</span></td><td class="c"><span class="num">5</span></td><td class="c"><span class="num">5</span> — البند 6-3 (و)</td><td class="c ok">مطابق</td></tr>
+    <tr><td class="c">11</td><td><span class="mono">enforcement_mode</span></td><td class="c"><span class="mono">HARD_ENFORCE</span></td><td class="c">تطبيق آلي إلزامي</td><td class="c ok">مطابق</td></tr>
+    <tr><td class="c">12</td><td><span class="mono">enforcement_scope</span></td><td class="c"><span class="mono">ALL_USERS</span></td><td class="c">جميع الحسابات دون استثناء</td><td class="c ok">مطابق</td></tr>
+    <tr><td class="c">13</td><td><span class="mono">exempted_users[]</span></td><td class="c"><span class="mono">[ ] — 0</span></td><td class="c">لا استثناءات</td><td class="c ok">مطابق</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="4">عدد المعاملات المفحوصة: <span class="num">13</span> — المطابق: <span class="num">13</span> — المخالف: <span class="num">0</span></td><td class="c ok">مطابقة تامة</td></tr>
+  </tfoot>
+</table>
+
+<div class="shot">
+  <div class="bar"><span>Admin Console › Security › Authentication › Password Policy</span><span class="mono">abdaa.moc.gov.sa · 05/11/2026 10:18</span></div>
+  <div class="body">
+    <div class="field"><span class="lbl">Minimum length</span><span class="val">8 characters</span></div>
+    <div class="field"><span class="lbl">Character classes required</span><span class="val">Upper · Lower · Digit · Symbol</span></div>
+    <div class="field"><span class="lbl">Prevent reuse of last</span><span class="val">5 passwords</span></div>
+    <div class="field"><span class="lbl">Expire after</span><span class="val">90 days</span></div>
+    <div class="field"><span class="lbl">Common-password blocklist</span><span class="val">Enabled (14,382)</span></div>
+    <div class="field"><span class="lbl">Lock account after</span><span class="val">5 failed attempts</span></div>
+    <div class="field"><span class="lbl">Applies to</span><span class="val">All users — no exemptions</span></div>
+  </div>
+</div>
+<p class="cap">لقطة شاشة رقم ١ — شاشة إعدادات سياسة كلمات المرور، بيئة الإنتاج، بحضور المراجع.</p>
+
+<div class="pb"></div>
+
+<h2>٤. سجل تغييرات الإعداد خلال فترة المراجعة</h2>
+<p>استُخرج سجل التغييرات بفلتر <span class="mono">category = AUTH_POLICY</span> للفترة <span class="num">01/01/2026</span> – <span class="num">05/11/2026</span> من نظام إدارة التغيير، <strong>وعاد بصفر (0) نتائج</strong> — أي أن الإعدادات المذكورة في القسم ٣ لم تتغيّر ولو مرة واحدة خلال الفترة المُراجَعة.</p>
+
+<table class="data">
+  <thead>
+    <tr><th>التاريخ</th><th>المعامل</th><th>القيمة السابقة</th><th>القيمة الجديدة</th><th>المنفّذ</th><th>التذكرة</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="num">12/11/2024</span></td><td><span class="mono">password_policy</span> (الحزمة كاملة)</td><td>الإعداد الافتراضي للمنصة</td><td>السياسة المعتمدة <span class="num">v2.1</span></td><td><span class="mono">f.alotaibi</span></td><td><span class="mono">CHG-2024-0871</span></td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="6">آخر تغيير على الضابط سابق لبداية فترة المراجعة بـ <span class="num">415</span> يوماً. لا تغييرات ضمن الفترة <span class="num">01/01/2026</span> – <span class="num">05/11/2026</span>.</td></tr>
+  </tfoot>
+</table>
+
+<pre class="cfg">$ GET /admin/api/v1/change-log?category=AUTH_POLICY&from=2026-01-01&to=2026-11-05
+HTTP/1.1 200 OK
+X-Export-Timestamp: 2026-11-05T10:21:36+03:00
+{
+  "total": 0,
+  "results": [],
+  "last_change_before_range": {
+    "date": "2024-11-12T14:07:52+03:00",
+    "ticket": "CHG-2024-0871",
+    "actor": "f.alotaibi"
+  }
+}</pre>
+
+<div class="note green">
+  <b>دلالة هذا القسم:</b> ثبوت عدم التغيير خلال الفترة، مقروناً بصحّة الإعداد عند تاريخ الفحص، يُثبت أن الضابط كان مضبوطاً على القيم المطابقة للسياسة <b>طوال فترة المراجعة المنقضية</b> لا في لحظة الفحص وحدها.
+</div>
+
+<h2>٥. نتائج الاختبار الفعلي — إنشاء خمسة حسابات تجريبية</h2>
+<p>أُجري الاختبار بتاريخ <span class="num">03/11/2026</span> على بيئة الإنتاج عبر شاشة التسجيل العامة <span class="mono">/register</span>، بحضور أ. محمد الدوسري (مراجع داخلي) وم. فهد العتيبي، وبحسابات تجريبية مُعدّة للحذف فور انتهاء الاختبار (حُذفت فعلاً في <span class="num">03/11/2026 11:40</span> — تذكرة <span class="mono">ACC-2026-4418</span>).</p>
+
+<table class="data">
+  <thead>
+    <tr><th>#</th><th>الحساب التجريبي</th><th>كلمة المرور المُدخلة</th><th>المخالفة المقصودة</th><th>استجابة النظام</th><th class="c">الطابع الزمني</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="c">1</td><td><span class="mono">test.audit01</span></td><td><span class="mono">Ab3$x</span></td>
+      <td>أقل من <span class="num">8</span> أحرف (<span class="num">5</span>)</td>
+      <td><span class="bad">رُفض</span> — «كلمة المرور يجب أن تكون 8 أحرف على الأقل»</td><td class="c"><span class="num">09:14:22</span></td>
+    </tr>
+    <tr>
+      <td class="c">2</td><td><span class="mono">test.audit02</span></td><td><span class="mono">abcdefghij</span></td>
+      <td>بلا حرف كبير ولا رقم ولا رمز</td>
+      <td><span class="bad">رُفض</span> — «يجب أن تتضمّن حرفاً كبيراً ورقماً ورمزاً خاصاً»</td><td class="c"><span class="num">09:17:05</span></td>
+    </tr>
+    <tr>
+      <td class="c">3</td><td><span class="mono">test.audit03</span></td><td><span class="mono">Password123!</span></td>
+      <td>مطابقة للتعقيد لكنها ضمن قائمة الكلمات المحظورة</td>
+      <td><span class="bad">رُفض</span> — «كلمة المرور شائعة ومحظورة، اختر غيرها»</td><td class="c"><span class="num">09:21:48</span></td>
+    </tr>
+    <tr>
+      <td class="c">4</td><td><span class="mono">test.audit04</span></td><td><span class="mono">AbdaaGov2026</span></td>
+      <td>بلا رمز خاص</td>
+      <td><span class="bad">رُفض</span> — «يجب أن تتضمّن رمزاً خاصاً واحداً على الأقل»</td><td class="c"><span class="num">09:25:10</span></td>
+    </tr>
+    <tr>
+      <td class="c">5</td><td><span class="mono">test.audit05</span></td><td><span class="mono">Thqafa#2026Ksa</span></td>
+      <td>— مطابقة للسياسة (اختبار ضابط موجب)</td>
+      <td><span class="ok">قُبل</span> — أُنشئ الحساب <span class="mono">UID 0x5F2A91</span></td><td class="c"><span class="num">09:28:33</span></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5">المحاولات المخالفة: <span class="num">4</span> — المرفوضة منها: <span class="num">4</span> (<span class="num">100%</span>). المحاولة المطابقة: <span class="num">1</span> — المقبولة: <span class="num">1</span>.</td><td class="c ok">لا استثناءات</td></tr>
+  </tfoot>
+</table>
+
+<div class="note">
+  <b>ملاحظة منهجية:</b> أُدرجت المحاولة رقم <span class="num">5</span> (المطابقة) قصداً للتحقّق من أن الرفض ناتج عن الضابط لا عن تعطّل شاشة التسجيل — فقبولها يُثبت أن الشاشة تعمل وأن الرفض في الحالات <span class="num">1</span>–<span class="num">4</span> كان رفضاً رقابياً مقصوداً.
+</div>
+
+<div class="pb"></div>
+
+<h2>٦. اختبار منع إعادة استخدام كلمات المرور السابقة</h2>
+<p>أُجري على الحساب <span class="mono">test.audit05</span> بتاريخ <span class="num">03/11/2026</span> للتحقّق من البند 6-3 (ج) وعمق التاريخ المضبوط (<span class="num">5</span>).</p>
+
+<table class="data">
+  <thead>
+    <tr><th>#</th><th>الإجراء</th><th>كلمة المرور الجديدة</th><th>استجابة النظام</th><th class="c">الطابع الزمني</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1</td><td>تغيير إلى كلمة مرور جديدة (<span class="num">1</span>)</td><td><span class="mono">Riyadh@2026Aa</span></td><td><span class="ok">قُبل</span></td><td class="c"><span class="num">09:33:12</span></td></tr>
+    <tr><td class="c">2</td><td>محاولة إعادة استخدام كلمة المرور الأصلية فوراً</td><td><span class="mono">Thqafa#2026Ksa</span></td><td><span class="bad">رُفض</span> — «لا يمكن استخدام إحدى آخر 5 كلمات مرور»</td><td class="c"><span class="num">09:34:40</span></td></tr>
+    <tr><td class="c">3</td><td>تغييرات متتالية بكلمات مختلفة (<span class="num">2</span>–<span class="num">5</span>)</td><td><span class="mono">Jeddah@26Bb</span> … <span class="mono">Najd@26Ee</span></td><td><span class="ok">قُبلت الأربع</span></td><td class="c"><span class="num">09:36</span>–<span class="num">09:44</span></td></tr>
+    <tr><td class="c">4</td><td>محاولة إعادة الكلمة الأصلية وهي الآن السادسة في التاريخ</td><td><span class="mono">Thqafa#2026Ksa</span></td><td><span class="ok">قُبل</span> — خرجت من نافذة الـ <span class="num">5</span></td><td class="c"><span class="num">09:46:18</span></td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5">النتيجة: عمق التاريخ الفعلي = <span class="num">5</span> بالضبط، مطابق للمعامل المضبوط <span class="mono">password_history_depth = 5</span> ولمتطلب السياسة.</td></tr>
+  </tfoot>
+</table>
+
+<h2>٧. تغطية النطاق — جميع فئات المستخدمين والبيئات</h2>
+<table class="data">
+  <thead>
+    <tr><th>فئة الحساب</th><th class="c">عدد الحسابات</th><th class="c">السياسة المطبَّقة</th><th class="c">الاستثناءات</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>مقدّمو الطلبات (مستخدمون خارجيون)</td><td class="c"><span class="num">1,054</span></td><td class="c"><span class="mono">v2.1 — HARD_ENFORCE</span></td><td class="c ok"><span class="num">0</span></td></tr>
+    <tr><td>موظفو الوزارة (مستخدمون داخليون)</td><td class="c"><span class="num">142</span></td><td class="c"><span class="mono">v2.1 — HARD_ENFORCE</span></td><td class="c ok"><span class="num">0</span></td></tr>
+    <tr><td>المسؤولون الإداريون للمنصة</td><td class="c"><span class="num">18</span></td><td class="c"><span class="mono">v2.1 — HARD_ENFORCE</span></td><td class="c ok"><span class="num">0</span></td></tr>
+    <tr><td>حسابات الخدمة (Service Accounts)</td><td class="c"><span class="num">6</span></td><td class="c">مفاتيح API — خارج نطاق كلمات المرور</td><td class="c">—</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td>الإجمالي الخاضع للضابط</td><td class="c"><span class="num">1,214</span></td><td class="c">جميعها</td><td class="c ok"><span class="num">0</span></td></tr>
+  </tfoot>
+</table>
+<p>البيئات: تُدار السياسة مركزياً من خدمة الهوية <span class="mono">abdaa-idp</span> وتُطبَّق على بيئة الإنتاج وبيئة الاختبار من المصدر نفسه (<span class="mono">config/auth-policy.yaml</span> — مرجع واحد مشترك)، فلا يوجد انحراف بين البيئتين.</p>
+
+<div class="note green">
+  <b>خلاصة الحزمة:</b> فُحصت <span class="num">13</span> معاملاً فنياً وطُبِّقت <span class="num">9</span> محاولات اختبار فعلي على بيئة الإنتاج، فجاءت النتائج مطابقة لمتطلبات السياسة <span class="mono">MOC-ISP-004 v2.1</span> في كل حالة، ولم يُرصد أي استثناء أو حساب مُعفى. وسجل التغييرات يُثبت ثبات الإعداد منذ <span class="num">12/11/2024</span> وطوال فترة المراجعة المنقضية.
+</div>
+
+<div class="sign">
+  <table>
+    <tr>
+      <td><span class="role">أعدّ الحزمة</span>م. فهد بن سعد العتيبي<br>مدير أمن المعلومات<div class="line">التوقيع / التاريخ: 05/11/2026</div></td>
+      <td><span class="role">اعتمدها</span>أ. نورة بنت عبدالله القحطاني<br>مدير إدارة التطبيقات<div class="line">التوقيع / التاريخ: 05/11/2026</div></td>
+      <td><span class="role">شهد على الاختبار</span>أ. محمد بن علي الدوسري<br>مراجع داخلي — إدارة المراجعة الداخلية<div class="line">التوقيع / التاريخ: 03/11/2026</div></td>
+    </tr>
+  </table>
+</div>
+
+<div class="foot">
+  <span>وزارة الثقافة — الإدارة العامة لتقنية المعلومات</span>
+  <span>IT-SEC-EVD-2026-001 · PBC-01 · ITGC-01</span>
+</div>
+
+</body>
+</html>

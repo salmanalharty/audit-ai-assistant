@@ -131,7 +131,7 @@ export function QuarterBar({ ops }: { ops: AuditOperation[] }) {
         <XAxis dataKey="quarter" tick={{ fontSize: 12 }} />
         <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
         <Tooltip contentStyle={tooltipStyle} />
-        <Bar dataKey="العدد" fill="#1f3864" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="العدد" fill="#0f2837" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );

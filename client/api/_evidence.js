@@ -86,6 +86,26 @@ function fileBlock(mediaType, data) {
 }
 
 /**
+ * النموذج يعيد أحياناً عدة تحفظات كمصفوفة (أو كنص يحمل مصفوفة JSON) رغم أن
+ * الحقل نصّي — فنوحّدها إلى نص مقروء بدل إظهار أقواس JSON في الواجهة.
+ */
+function normalizeConcerns(value) {
+  const join = (arr) => arr.map((v) => String(v).trim()).filter(Boolean).join(" • ");
+  if (Array.isArray(value)) return join(value);
+
+  const text = String(value ?? "").trim();
+  if (text.startsWith("[")) {
+    try {
+      const parsed = JSON.parse(text);
+      if (Array.isArray(parsed)) return join(parsed);
+    } catch {
+      // ليست JSON صالحة — نُعيد النص كما هو
+    }
+  }
+  return text;
+}
+
+/**
  * تنفيذ فحص الدليل.
  * @param {object} action وصف الإجراء التصحيحي: {obsId, title, recommendation, dueDate, responsible, department, riskLevel}
  */
@@ -95,7 +115,7 @@ export async function runEvidenceCheck(client, model, fileBase64, mediaType, act
     `عنوان الملاحظة: ${action.title || "—"}`,
     `درجة الخطر: ${action.riskLevel || "—"}`,
     `الإدارة: ${action.department || "—"}`,
-    `المسؤول عن التنفيذ: ${action.responsible || "—"}`,
+    `المراجع المسؤول: ${action.responsible || "—"}`,
     `موعد الإغلاق المقرّر: ${action.dueDate || "—"}`,
     "",
     "نص الإجراء التصحيحي المطلوب تنفيذه:",
@@ -140,7 +160,7 @@ export async function runEvidenceCheck(client, model, fileBase64, mediaType, act
     requestedItems: Array.isArray(input.requestedItems)
       ? input.requestedItems.map(String)
       : [],
-    concerns: String(input.concerns || ""),
+    concerns: normalizeConcerns(input.concerns),
     recommendation: String(input.recommendation || "طلب أدلة إضافية"),
     model: response.model,
     usage: response.usage,

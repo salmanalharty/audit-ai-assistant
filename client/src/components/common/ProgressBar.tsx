@@ -3,7 +3,7 @@ import { formatPercent } from "../../utils/format";
 /** شريط تقدّم خطي صغير (للجداول) */
 export function ProgressBar({
   value,
-  color = "#1f3864",
+  color = "#0f2837",
   showLabel = true,
 }: {
   value: number; // 0..1
@@ -33,7 +33,7 @@ export function ProgressRing({
   value,
   size = 92,
   stroke = 9,
-  color = "#1f3864",
+  color = "#0f2837",
 }: {
   value: number; // 0..1
   size?: number;

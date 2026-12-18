@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { Sidebar, BottomNav } from "./components/Layout/Sidebar";
 import { Header } from "./components/Layout/Header";
 import { PageSkeleton } from "./components/common/Skeleton";
@@ -11,6 +11,7 @@ const AuditPlanPage = lazy(() => import("./pages/AuditPlanPage"));
 const ComparisonPage = lazy(() => import("./pages/ComparisonPage"));
 const FollowUpPage = lazy(() => import("./pages/FollowUpPage"));
 const ActionsPage = lazy(() => import("./pages/ActionsPage"));
+const AuditorPage = lazy(() => import("./pages/AuditorPage"));
 
 function ErrorBanner({ message }: { message: string }) {
   return (
@@ -44,6 +45,9 @@ export default function App() {
                 <Route path="/comparison" element={<ComparisonPage />} />
                 <Route path="/follow-up" element={<FollowUpPage />} />
                 <Route path="/actions" element={<ActionsPage />} />
+                <Route path="/auditor" element={<AuditorPage />} />
+                {/* أي رابط قديم أو خاطئ يعود للوحة بدل صفحة بيضاء صامتة */}
+                <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </Suspense>
           )}

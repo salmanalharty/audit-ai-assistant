@@ -161,7 +161,7 @@ export function DataTable({ ops }: { ops: AuditOperation[] }) {
                 <td className="py-2.5 px-3 nums text-slate-700">{o.totalRecs}</td>
                 <td className="py-2.5 px-3 nums text-slate-700">{o.closedRecs}</td>
                 <td className="py-2.5 px-3 min-w-[120px]">
-                  <ProgressBar value={o.recClosureRate} color="#c9a94e" />
+                  <ProgressBar value={o.recClosureRate} color="#eb5a3c" />
                 </td>
                 <td className="py-2.5 px-3 text-slate-500 max-w-[240px] whitespace-normal align-top" title={o.comments || undefined}>
                   <span className="line-clamp-2">{o.comments || "—"}</span>

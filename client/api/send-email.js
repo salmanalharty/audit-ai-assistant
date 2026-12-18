@@ -32,7 +32,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default async function handler(req, res) {
   // GET = استعلام حالة الميزة، تستخدمه الواجهة لإظهار زر الإرسال أو إخفائه
   if (req.method === "GET") {
-    res.status(200).json({ enabled: isEnabled() });
+    // requiresToken: true — هذا المسار مكشوف للعموم، والرمز هو ما يمنع
+    // تحوّله إلى مُرحِّل بريد مفتوح من نطاق المستخدم.
+    res.status(200).json({ enabled: isEnabled(), requiresToken: true });
     return;
   }
 

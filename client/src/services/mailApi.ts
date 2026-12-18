@@ -8,17 +8,34 @@ export interface SendPayload {
   to: string;
   subject: string;
   html: string;
+  /** المستلم الاسمي — يظهر في شريط «المستلم الأصلي» أعلى الرسالة */
+  intendedTo?: string;
+  intendedName?: string;
+}
+
+export interface SendStatus {
+  enabled: boolean;
+  /** هل يطلب الخادم رمز إرسال؟ المحلي لا يطلبه، والنشر العام يطلبه. */
+  requiresToken: boolean;
+  /** المستلم المقفول إن وُجد (الخادم المحلي) */
+  to?: string | null;
 }
 
 /** هل الإرسال الفعلي مفعّل على هذا النشر؟ */
-export async function isSendingEnabled(): Promise<boolean> {
+const DISABLED: SendStatus = { enabled: false, requiresToken: false };
+
+export async function fetchSendStatus(): Promise<SendStatus> {
   try {
     const res = await fetch("/api/send-email", { cache: "no-store" });
-    if (!res.ok) return false;
-    const data = (await res.json()) as { enabled?: boolean };
-    return Boolean(data?.enabled);
+    if (!res.ok) return DISABLED;
+    const data = (await res.json()) as Partial<SendStatus>;
+    return {
+      enabled: Boolean(data?.enabled),
+      requiresToken: Boolean(data?.requiresToken),
+      to: data?.to ?? null,
+    };
   } catch {
-    return false;
+    return DISABLED;
   }
 }
 
@@ -47,11 +64,11 @@ export function clearMailToken(): void {
 }
 
 /** إرسال رسالة واحدة. يرمي خطأً مقروءاً عند الرفض أو فشل الخدمة. */
-export async function sendEmail(payload: SendPayload, token: string): Promise<string | null> {
+export async function sendEmail(payload: SendPayload, token?: string): Promise<string | null> {
   const res = await fetch("/api/send-email", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...payload, token }),
+    body: JSON.stringify(token ? { ...payload, token } : payload),
   });
 
   const data = (await res.json().catch(() => ({}))) as { error?: string; id?: string };

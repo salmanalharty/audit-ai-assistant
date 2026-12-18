@@ -1,0 +1,186 @@
+@page { size: A4; margin: 14mm 13mm 16mm 13mm; }
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, "Arial", sans-serif;
+  direction: rtl;
+  text-align: right;
+  font-size: 10.2pt;
+  line-height: 1.6;
+  color: #16202a;
+  margin: 0;
+}
+
+/* ===== ترويسة المستند ===== */
+.org {
+  border-bottom: 2.5pt solid #0f2837;
+  padding-bottom: 6pt;
+  margin-bottom: 14pt;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.org .ar { font-weight: 700; font-size: 11pt; color: #0f2837; line-height: 1.45; }
+.org .ar span { display: block; font-weight: 400; font-size: 9pt; color: #4a5a68; }
+.org .cls {
+  font-size: 8pt;
+  border: 1pt solid #b41932;
+  color: #b41932;
+  padding: 2pt 7pt;
+  border-radius: 3pt;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+h1 {
+  font-size: 14.5pt;
+  color: #0f2837;
+  margin: 0 0 3pt;
+  line-height: 1.4;
+}
+.sub { font-size: 9.5pt; color: #5a6a78; margin: 0 0 12pt; }
+
+h2 {
+  font-size: 11pt;
+  color: #0f2837;
+  margin: 16pt 0 6pt;
+  padding-inline-start: 7pt;
+  border-inline-start: 3pt solid #eb5a3c;
+  page-break-after: avoid;
+}
+h3 { font-size: 10pt; color: #1c4257; margin: 10pt 0 4pt; }
+
+p { margin: 0 0 6pt; }
+
+/* ===== بطاقة بيانات المستند ===== */
+table { border-collapse: collapse; width: 100%; font-size: 9.2pt; }
+.meta { margin-bottom: 4pt; }
+.meta td { border: 0.6pt solid #d4dde4; padding: 4pt 7pt; vertical-align: top; }
+.meta td.k { background: #eef3f6; font-weight: 600; width: 23%; color: #1c4257; white-space: nowrap; }
+
+/* ===== جداول البيانات ===== */
+table.data { margin: 6pt 0 8pt; page-break-inside: auto; }
+table.data th {
+  background: #0f2837;
+  color: #fff;
+  font-weight: 600;
+  padding: 5pt 6pt;
+  border: 0.6pt solid #0f2837;
+  font-size: 8.8pt;
+  text-align: right;
+}
+table.data td {
+  border: 0.6pt solid #cfd9e1;
+  padding: 4pt 6pt;
+  vertical-align: top;
+  font-size: 8.9pt;
+}
+table.data tr:nth-child(even) td { background: #f8fafb; }
+table.data td.c, table.data th.c { text-align: center; }
+table.data tfoot td { background: #eef3f6 !important; font-weight: 700; }
+
+.ok { color: #0d7a4f; font-weight: 600; }
+.bad { color: #b41932; font-weight: 700; }
+.warn { color: #b06a00; font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.mono { font-family: "Consolas", "Courier New", monospace; direction: ltr; unicode-bidi: isolate; display: inline-block; font-size: 8.4pt; }
+
+/* ===== مقتطف تهيئة / مخرجات نظام ===== */
+pre.cfg {
+  direction: ltr;
+  text-align: left;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 8.2pt;
+  line-height: 1.5;
+  background: #f4f7f9;
+  border: 0.6pt solid #cfd9e1;
+  border-inline-start: 3pt solid #1c4257;
+  padding: 7pt 9pt;
+  margin: 6pt 0 9pt;
+  white-space: pre-wrap;
+  page-break-inside: avoid;
+}
+
+/* ===== مقتطف وثيقة رسمية ===== */
+blockquote.policy {
+  margin: 6pt 0 9pt;
+  padding: 7pt 11pt;
+  background: #fbf9f7;
+  border: 0.6pt solid #e2d9d2;
+  border-inline-start: 3pt solid #6e1946;
+  font-size: 9.3pt;
+}
+blockquote.policy p { margin: 0 0 4pt; }
+blockquote.policy p:last-child { margin: 0; }
+
+/* ===== تنبيه / خلاصة ===== */
+.note {
+  border: 0.6pt solid #cfd9e1;
+  background: #f8fafb;
+  padding: 7pt 9pt;
+  font-size: 9.1pt;
+  margin: 7pt 0 9pt;
+  page-break-inside: avoid;
+}
+.note.red { border-color: #e8bcc4; background: #fdf4f5; }
+.note.green { border-color: #bcdccd; background: #f3faf6; }
+.note.amber { border-color: #f0d9ac; background: #fdf8ee; }
+.note b { color: #0f2837; }
+
+ul, ol { margin: 4pt 0 8pt; padding-inline-start: 17pt; }
+li { margin: 2pt 0; }
+
+.cap { font-size: 8.2pt; color: #6b7a88; margin: -4pt 0 9pt; }
+
+/* ===== لقطة شاشة محاكاة واجهة ===== */
+.shot {
+  border: 0.8pt solid #b9c5ce;
+  border-radius: 3pt;
+  margin: 6pt 0 4pt;
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+.shot .bar {
+  background: #e9eef2;
+  border-bottom: 0.6pt solid #b9c5ce;
+  padding: 3pt 8pt;
+  font-size: 8.2pt;
+  color: #44535f;
+  display: flex;
+  justify-content: space-between;
+}
+.shot .body { padding: 8pt 10pt; background: #fff; }
+.shot .field {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 0.5pt dotted #d4dde4;
+  padding: 3pt 0;
+  font-size: 8.8pt;
+}
+.shot .field:last-child { border-bottom: 0; }
+.shot .field .lbl { color: #44535f; }
+.shot .field .val { font-family: "Consolas", monospace; direction: ltr; font-weight: 600; }
+
+/* ===== التوقيعات ===== */
+.sign { margin-top: 18pt; page-break-inside: avoid; }
+.sign table td {
+  border: 0.6pt solid #cfd9e1;
+  padding: 7pt 8pt;
+  width: 33.33%;
+  vertical-align: top;
+  font-size: 8.8pt;
+}
+.sign .role { font-weight: 700; color: #0f2837; display: block; margin-bottom: 2pt; }
+.sign .line { margin-top: 16pt; border-top: 0.6pt solid #8b9aa6; padding-top: 3pt; font-size: 7.8pt; color: #6b7a88; }
+
+.foot {
+  margin-top: 12pt;
+  border-top: 0.6pt solid #d4dde4;
+  padding-top: 5pt;
+  font-size: 7.8pt;
+  color: #7a8894;
+  display: flex;
+  justify-content: space-between;
+}
+.pb { page-break-before: always; }

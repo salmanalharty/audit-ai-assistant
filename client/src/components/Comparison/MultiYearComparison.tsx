@@ -19,9 +19,9 @@ import { OP_METRICS, fmtMetric, chartValue, type OpMetric } from "../../utils/me
 
 const YEAR_COLORS: Record<number, string> = {
   2022: "#94a3b8",
-  2023: "#c9a94e",
+  2023: "#eb5a3c",
   2024: "#3b82f6",
-  2025: "#1f3864",
+  2025: "#0f2837",
   2026: "#10b981",
 };
 

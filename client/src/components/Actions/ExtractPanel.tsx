@@ -102,7 +102,7 @@ function ExtractedCard({
           type="checkbox"
           checked={row.selected}
           onChange={(e) => onChange({ selected: e.target.checked })}
-          className="w-4 h-4 mt-1 accent-[#1f3864] cursor-pointer shrink-0"
+          className="w-4 h-4 mt-1 accent-[#0f2837] cursor-pointer shrink-0"
           aria-label={`اعتماد الملاحظة ${index + 1}`}
         />
         <div className="min-w-0 flex-1 space-y-2.5">
@@ -183,7 +183,7 @@ function ExtractedCard({
               onChange={(v) => onChange({ department: v })}
             />
             <Field
-              label="المسؤول عن التنفيذ"
+              label="المراجع المسؤول"
               value={row.responsible}
               placeholder="غير محدد"
               onChange={(v) => onChange({ responsible: v })}
@@ -198,8 +198,8 @@ function ExtractedCard({
           </div>
 
           {row.sourceQuote && (
-            <p className="flex items-start gap-1.5 text-[11px] text-slate-500 bg-slate-50 border-s-2 border-gold rounded px-2.5 py-1.5 leading-relaxed">
-              <Quote size={12} className="shrink-0 mt-0.5 text-gold-600" />
+            <p className="flex items-start gap-1.5 text-[11px] text-slate-500 bg-slate-50 border-s-2 border-accent rounded px-2.5 py-1.5 leading-relaxed">
+              <Quote size={12} className="shrink-0 mt-0.5 text-accent-600" />
               <span dir="auto">{row.sourceQuote}</span>
             </p>
           )}
@@ -365,7 +365,7 @@ export function ExtractPanel() {
           <div className="flex items-start justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex-wrap">
             <div className="min-w-0">
               <p className="flex items-center gap-1.5 text-sm font-semibold text-navy">
-                <FileText size={15} className="text-gold" />
+                <FileText size={15} className="text-accent" />
                 {result.reportTitle || fileName}
               </p>
               <p className="nums text-xs text-slate-500 mt-0.5">

@@ -84,7 +84,7 @@ export default function FollowUpPage() {
     <div className="space-y-5">
       {/* العنوان */}
       <div className="flex items-center gap-2">
-        <ClipboardList size={22} className="text-gold" />
+        <ClipboardList size={22} className="text-accent" />
         <div>
           <h2 className="text-xl font-bold text-navy">تقرير المتابعة</h2>
           <p className="text-sm text-slate-500">
@@ -140,7 +140,7 @@ export default function FollowUpPage() {
 
       {/* بطاقات المؤشرات (8) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard label="إجمالي الملاحظات" value={k.total} icon={<ClipboardList />} accent="#1f3864" />
+        <KpiCard label="إجمالي الملاحظات" value={k.total} icon={<ClipboardList />} accent="#0f2837" />
         <KpiCard label="الملاحظات المغلقة" value={k.closed} sub={`${formatPercent(ratio(k.closed, k.total))} من الإجمالي`} icon={<CheckCircle2 />} accent="#10b981" />
         <KpiCard label="الملاحظات المفتوحة" value={k.open} sub={`${formatPercent(ratio(k.open, k.total))} من الإجمالي`} icon={<XCircle />} accent="#ef4444" />
         <KpiCard label="نسبة الإغلاق العامة">

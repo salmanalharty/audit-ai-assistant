@@ -251,7 +251,7 @@ export function EvidenceModal({
                 title="أدلة إضافية يُقترح طلبها"
                 items={result.requestedItems}
                 icon={<FileCheck2 size={13} />}
-                color="#1f3864"
+                color="#0f2837"
               />
 
               {result.concerns && (

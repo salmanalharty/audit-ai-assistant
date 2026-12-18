@@ -42,7 +42,7 @@ const COLS: Col[] = [
   { key: "title", label: "عنوان الملاحظة", width: 220 },
   { key: null, label: "الإجراء التصحيحي", width: 260 },
   { key: "department", label: "الإدارة", width: 150 },
-  { key: "responsible", label: "المسؤول عن التنفيذ", width: 140 },
+  { key: "responsible", label: "المراجع المسؤول", width: 140 },
   { key: "risk", label: "الخطر", width: 80, center: true },
   { key: "due", label: "تاريخ الاستحقاق", width: 120, center: true },
   { key: "overdue", label: "أيام التأخر", width: 90, center: true },
@@ -154,7 +154,7 @@ export function ActionsTable({
                       type="checkbox"
                       checked={allPageSelected}
                       onChange={(e) => onTogglePage(pageIds, e.target.checked)}
-                      className="w-4 h-4 accent-[#1f3864] cursor-pointer align-middle"
+                      className="w-4 h-4 accent-[#0f2837] cursor-pointer align-middle"
                       aria-label="تحديد كل الصفحة"
                     />
                   ) : (
@@ -196,7 +196,7 @@ export function ActionsTable({
                       checked={isSelected}
                       onChange={() => onToggle(a.obs.obsId)}
                       onClick={(e) => e.stopPropagation()}
-                      className="w-4 h-4 accent-[#1f3864] cursor-pointer align-middle"
+                      className="w-4 h-4 accent-[#0f2837] cursor-pointer align-middle"
                       aria-label={`تحديد ${a.obs.obsId}`}
                     />
                   </td>
@@ -204,10 +204,10 @@ export function ActionsTable({
                     <span className="nums text-slate-500 text-xs">{a.obs.obsId}</span>
                     {importedIds.has(a.obs.obsId) && (
                       <span
-                        className="block text-[10px] text-gold-600 font-medium mt-0.5"
-                        title={`مستخرجة من تقرير: ${a.obs.operationName}`}
+                        className="block text-[10px] text-accent-600 font-medium mt-0.5"
+                        title={`مصدرها: ${a.obs.operationName}`}
                       >
-                        مستوردة من PDF
+                        مستوردة
                       </span>
                     )}
                   </td>
@@ -239,7 +239,7 @@ export function ActionsTable({
                       {formatDate(a.dueDate)}
                     </span>
                     {extended && (
-                      <span className="block text-[10px] text-gold-600 font-medium mt-0.5">ممدّد</span>
+                      <span className="block text-[10px] text-accent-600 font-medium mt-0.5">ممدّد</span>
                     )}
                   </td>
                   <td className="py-2.5 px-3 text-center border-b border-s border-slate-100">

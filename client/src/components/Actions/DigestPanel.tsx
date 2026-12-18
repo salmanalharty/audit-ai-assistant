@@ -22,10 +22,10 @@ export function DigestPanel({ onSelect }: { onSelect: (obsIds: string[]) => void
   const generated = new Date(digest.generatedAtISO);
 
   return (
-    <div className="border border-gold/30 bg-gold/5 rounded-xl p-4 space-y-3">
+    <div className="border border-accent/30 bg-accent/5 rounded-xl p-4 space-y-3">
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <p className="flex items-center gap-1.5 text-sm font-semibold text-navy">
-          <CalendarClock size={16} className="text-gold-600" />
+          <CalendarClock size={16} className="text-accent-600" />
           حصيلة المشغّل اليومي
         </p>
         <span className="flex items-center gap-1 nums text-[11px] text-slate-500">

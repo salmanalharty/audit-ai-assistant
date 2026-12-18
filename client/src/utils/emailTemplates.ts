@@ -37,15 +37,19 @@ const SUBJECT: Record<string, string> = {
   "إغلاق": "إشعار إغلاق إجراءات تصحيحية",
 };
 
-const INTRO: Record<string, string> = {
-  تذكير:
-    "نأمل أن تكونوا بخير.\n\nفيما يلي الإجراءات التصحيحية المفتوحة المسجّلة باسمكم وفق آخر متابعة. نأمل تزويدنا بآخر المستجدات والمدة المتوقعة للإنجاز.",
-  تمديد:
-    "نأمل أن تكونوا بخير.\n\nبناءً على الطلب المقدّم، نرفع لكم طلب تمديد موعد إغلاق الإجراءات التصحيحية التالية، ومرفق أدناه الموعد السابق والموعد الجديد المقترح لكل إجراء.",
-  تصعيد:
-    "نأمل أن تكونوا بخير.\n\nنرفع لكم الإجراءات التصحيحية التالية التي تجاوزت موعد إغلاقها المقرّر دون إغلاق أو مبرر مقبول، وذلك لاتخاذ ما ترونه مناسباً.",
-  "إغلاق":
-    "نأمل أن تكونوا بخير.\n\nنشكر لكم وللفريق جهودكم. بناءً على الأدلة التي تمّت مشاركتها، تم إغلاق الإجراءات التصحيحية التالية وتحديث حالتها في سجل المتابعة.",
+/**
+ * المقدمة دالة في اسم المستلم لا نصاً ثابتاً، لأن كل نوع يتحكّم في تخطيطه:
+ * «تذكير» فقرة واحدة تبدأ بالتحية، وبقية الأنواع تحية ثم فقرة مستقلة.
+ */
+const INTRO: Record<string, (name: string) => string> = {
+  تذكير: (name) =>
+    `عزيزي/عزيزتي ${name}، نأمل أن تكونوا بخير. فيما يلي الإجراءات التصحيحية "قيد المعالجة" لعمليات المراجعة التي تندرج تحت مسؤوليتكم. نأمل المتابعة عليها مع الإدارات المعنية وتزويدنا بآخر المستجدات.`,
+  تمديد: (name) =>
+    `عزيزي/عزيزتي ${name}،\n\nنأمل أن تكونوا بخير.\n\nبناءً على الطلب المقدّم، نرفع لكم طلب تمديد موعد إغلاق الإجراءات التصحيحية التالية، ومرفق أدناه الموعد السابق والموعد الجديد المقترح لكل إجراء.`,
+  تصعيد: (name) =>
+    `عزيزي/عزيزتي ${name}،\n\nنأمل أن تكونوا بخير.\n\nنرفع لكم الإجراءات التصحيحية التالية التي تجاوزت موعد إغلاقها المقرّر دون إغلاق أو مبرر مقبول، وذلك لاتخاذ ما ترونه مناسباً.`,
+  "إغلاق": (name) =>
+    `عزيزي/عزيزتي ${name}،\n\nنأمل أن تكونوا بخير.\n\nنشكر لكم وللفريق جهودكم. بناءً على الأدلة التي تمّت مشاركتها، تم إغلاق الإجراءات التصحيحية التالية وتحديث حالتها في سجل المتابعة.`,
 };
 
 const CLOSING: Record<string, string> = {
@@ -83,7 +87,7 @@ function countLabel(n: number): string {
 }
 
 /**
- * تجميع الملاحظات حسب المسؤول عن التنفيذ — رسالة واحدة لكل مستلم،
+ * تجميع الملاحظات حسب المراجع المسؤول — رسالة واحدة لكل مستلم،
  * وهو ما يختصر الجهد اليدوي الأكبر في المتابعة (رسالة لكل شخص لا لكل ملاحظة).
  */
 export function buildDrafts(kind: ActionKind, rows: EffectiveAction[]): EmailDraft[] {
@@ -100,7 +104,8 @@ export function buildDrafts(kind: ActionKind, rows: EffectiveAction[]): EmailDra
       recipientName: list[0].obs.responsible || "—",
       recipientEmail: list[0].obs.email || "",
       subject: `${SUBJECT[kind]} — ${countLabel(list.length)}`,
-      intro: `عزيزي/عزيزتي ${list[0].obs.responsible}،\n\n${INTRO[kind]}`,
+      // احتياط: «إعادة فتح» لا مراسلة له، فلا يصل هنا — وإن وصل فلا ينهار العرض
+      intro: (INTRO[kind] ?? INTRO["تذكير"])(list[0].obs.responsible),
       closing: CLOSING[kind],
       rows: list,
     }))
@@ -150,7 +155,7 @@ export function draftTableHtml(kind: ActionKind, rows: EffectiveAction[]): strin
 const STYLE = `body{font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;color:#1e293b;font-size:14px;line-height:1.8}
 table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px}
 th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:top}
-th{background:#1f3864;color:#fff;font-weight:600}
+th{background:#0f2837;color:#fff;font-weight:600}
 tr:nth-child(even) td{background:#f1f5f9}
 p{margin:8px 0;white-space:pre-line}`;
 

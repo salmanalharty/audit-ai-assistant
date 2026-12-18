@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>PBC-03 — إعدادات إدارة الجلسات ونتائج إعادة الأداء</title>
+<link rel="stylesheet" href="_style.css">
+</head>
+<body>
+
+<div class="org">
+  <div class="ar">المملكة العربية السعودية — وزارة الثقافة
+    <span>الإدارة العامة لتقنية المعلومات · إدارة تطوير التطبيقات</span>
+  </div>
+  <div class="cls">سِرّي — لأغراض المراجعة الداخلية</div>
+</div>
+
+<h1>حزمة الأدلة PBC-03 — إعدادات إدارة الجلسات ونتائج اختبار إعادة الأداء</h1>
+<p class="sub">مُقدَّمة استجابةً لطلب المستندات المسبقة PBC-03 ضمن مهمة «مراجعة أمن التطبيقات والمواقع الإلكترونية 2026» — ورقة العمل ITGC-03</p>
+
+<table class="meta">
+  <tr>
+    <td class="k">مرجع المستند</td><td><span class="mono">IT-SEC-EVD-2026-003</span></td>
+    <td class="k">ورقة العمل</td><td><span class="mono">ITGC-03</span></td>
+  </tr>
+  <tr>
+    <td class="k">النظام الخاضع</td><td>منصة أبدع — بوابة المستخدمين <span class="mono">abdaa.moc.gov.sa</span> (الإنتاج)</td>
+    <td class="k">مرجع الطلب</td><td><span class="mono">PBC-03</span></td>
+  </tr>
+  <tr>
+    <td class="k">فترة المراجعة</td><td><span class="num">01/01/2026</span> – <span class="num">31/12/2026</span></td>
+    <td class="k">تاريخ تنفيذ الاختبار</td><td><span class="num">04/11/2026</span> (<span class="num">09:12</span> – <span class="num">23:15</span> +03)</td>
+  </tr>
+  <tr>
+    <td class="k">أسلوب الاختبار</td><td>إعادة أداء — سيناريو وظيفي موحّد يغطّي المجتمع كاملاً</td>
+    <td class="k">بيئة الاختبار</td><td>الإنتاج، بحساب تجريبي <span class="mono">test.audit11</span> (تذكرة <span class="mono">ACC-2026-4421</span>)</td>
+  </tr>
+  <tr>
+    <td class="k">نفّذ الاختبار</td><td>أ. محمد بن علي الدوسري — مراجع داخلي</td>
+    <td class="k">شهد ووقّع</td><td>م. عبدالرحمن بن خالد الزهراني — رئيس قسم تطوير التطبيقات</td>
+  </tr>
+</table>
+
+<h2>١. ما يُطلب من الضابط وما جرى اختباره</h2>
+<p>هدف الرقابة: انتهاء صلاحية جلسات الدخول تلقائياً بعد فترة خمول، وإلغاء الجلسة فوراً عند تسجيل الخروج. والضابط القائم كما وصفته الإدارة: <strong>مهلة خمول <span class="num">30</span> دقيقة، وإلغاء الرمز (Token) فور تسجيل الخروج</strong>.</p>
+<p>وعليه نُفِّذت ثلاثة اختبارات بإعادة الأداء على بيئة الإنتاج: انتهاء الصلاحية بالخمول، وإلغاء الرمز عند الخروج، ورايات ملف الجلسة. وسُجِّلت الاستجابات بطوابعها الزمنية ورموز الحالة كما وردت من الخادم.</p>
+
+<h2>٢. إعدادات الجلسة المستخرجة من تهيئة الإنتاج</h2>
+<p>المصدر: <span class="mono">abdaa-platform/config/auth.yaml</span> — فرع <span class="mono">release/prod-2026.10</span>، استُخرج بحضور المراجع في <span class="num">04/11/2026</span> الساعة <span class="num">10:02</span> (+03).</p>
+
+<pre class="cfg"># abdaa-platform/config/auth.yaml  —  الإنتاج
+session:
+  idle_timeout_minutes:      null       # &lt;&lt; غير مضبوط إطلاقاً
+  absolute_timeout_minutes:  720        # 12 ساعة — سقف مطلق لا علاقة له بالخمول
+  cookie_name:               ABDAA_SID
+  cookie_http_only:          false      # &lt;&lt; مخالف
+  cookie_secure:             false      # &lt;&lt; مخالف
+  cookie_same_site:          none       # &lt;&lt; مخالف
+  sliding_expiration:        false
+
+jwt:
+  access_token_ttl_seconds:   43200     # 12 ساعة
+  refresh_token_ttl_seconds:  2592000   # 30 يوماً
+  revocation_list_enabled:    false     # &lt;&lt; لا قائمة إلغاء — الرمز غير قابل للإبطال
+  logout_behaviour:           "client_side_only"   # &lt;&lt; الخروج يحذف الرمز من المتصفح فقط</pre>
+
+<div class="note red">
+  <b>ما تُظهره التهيئة قبل أي اختبار:</b> المعامل <span class="mono">idle_timeout_minutes</span> قيمته <span class="mono">null</span>، أي <b>لا توجد مهلة خمول مضبوطة على الإطلاق</b> — لا <span class="num">30</span> دقيقة ولا غيرها. والمعامل <span class="mono">logout_behaviour = "client_side_only"</span> يعني أن تسجيل الخروج يحذف الرمز من المتصفح دون إبطاله في الخادم، ولا توجد قائمة إلغاء (<span class="mono">revocation_list_enabled = false</span>). فالضابط الموصوف من الإدارة <b>غير مُنفَّذ في التهيئة</b>، والاختبارات أدناه أُجريت للتحقّق من الأثر الفعلي.
+</div>
+
+<h2>٣. الاختبار الأول — انتهاء صلاحية الجلسة بالخمول</h2>
+<p>سُجِّل الدخول بالحساب التجريبي ثم تُركت الجلسة خاملة تماماً (بلا أي طلب شبكي، وبإغلاق أي تحديث دوري في الواجهة)، ثم جُرِّب تنفيذ إجراء يتطلّب مصادقة.</p>
+
+<table class="data">
+  <thead>
+    <tr><th>#</th><th class="c">الطابع الزمني</th><th>الإجراء</th><th class="c">مدة الخمول</th><th class="c">الاستجابة المتوقّعة</th><th class="c">الاستجابة الفعلية</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="c">1</td><td class="c"><span class="num">09:12:40</span></td>
+      <td>تسجيل دخول <span class="mono">test.audit11</span> — <span class="mono">POST /api/v1/auth/login</span></td>
+      <td class="c">—</td><td class="c">—</td>
+      <td class="c"><span class="num">200</span> — أُنشئت الجلسة</td>
+    </tr>
+    <tr>
+      <td class="c">2</td><td class="c"><span class="num">09:45:55</span></td>
+      <td><span class="mono">GET /api/v1/applications/me</span></td>
+      <td class="c"><span class="num">33</span> دقيقة</td>
+      <td class="c"><span class="num">302</span> إلى <span class="mono">/login</span></td>
+      <td class="c bad"><span class="num">200</span> — أُعيدت بيانات <span class="num">7</span> طلبات</td>
+    </tr>
+    <tr>
+      <td class="c">3</td><td class="c"><span class="num">11:19:30</span></td>
+      <td><span class="mono">GET /api/v1/profile</span></td>
+      <td class="c"><span class="num">2</span> ساعة و<span class="num">6</span> دقائق</td>
+      <td class="c"><span class="num">302</span> إلى <span class="mono">/login</span></td>
+      <td class="c bad"><span class="num">200</span> — أُعيد ملف المستخدم</td>
+    </tr>
+    <tr>
+      <td class="c">4</td><td class="c"><span class="num">13:20:11</span></td>
+      <td><span class="mono">POST /api/v1/applications/draft</span> — إنشاء مسوّدة طلب</td>
+      <td class="c"><span class="num">4</span> ساعات و<span class="num">7</span> دقائق</td>
+      <td class="c"><span class="num">302</span> إلى <span class="mono">/login</span></td>
+      <td class="c bad"><span class="num">201</span> — <b>أُنشئت مسوّدة فعلية</b> <span class="mono">DRF-2026-88417</span></td>
+    </tr>
+    <tr>
+      <td class="c">5</td><td class="c"><span class="num">21:19:30</span></td>
+      <td><span class="mono">GET /api/v1/profile</span></td>
+      <td class="c"><span class="num">12</span> ساعة و<span class="num">7</span> دقائق</td>
+      <td class="c"><span class="num">302</span> إلى <span class="mono">/login</span></td>
+      <td class="c warn"><span class="num">401</span> — انتهت بالسقف المطلق (<span class="num">720</span> د) لا بالخمول</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="6">النتيجة: الجلسة بقيت صالحة بعد <span class="num">33</span> دقيقة وبعد <span class="num">4</span> ساعات من الخمول التام، ولم تنتهِ إلا عند بلوغ السقف المطلق <span class="num">12</span> ساعة. <b>مهلة الخمول غير موجودة.</b></td></tr>
+  </tfoot>
+</table>
+
+<pre class="cfg">REQ  GET /api/v1/applications/me HTTP/1.1          [2026-11-04 09:45:55 +03]
+     Host: abdaa.moc.gov.sa
+     Cookie: ABDAA_SID=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+     # آخر طلب قبل هذا: 2026-11-04 09:12:41  (فارق 33 دقيقة و14 ثانية)
+
+RES  HTTP/1.1 200 OK                                [2026-11-04 09:45:55 +03]
+     Content-Type: application/json
+     X-Session-Age: 1995s
+     X-Session-Idle: 1994s
+     {"items": [ ... 7 records ... ], "total": 7}
+     # لم يُرجَع 302 ولا 401 — الجلسة اعتُبرت حيّة</pre>
+<p class="cap">مقتطف رقم ١ — الطلب والاستجابة الخامان للخطوة <span class="num">2</span>. الترويسة <span class="mono">X-Session-Idle: 1994s</span> تُثبت أن الخادم يَعلم أن الخمول بلغ <span class="num">33</span> دقيقة ومع ذلك قبل الطلب.</p>
+
+<div class="pb"></div>
+
+<h2>٤. الاختبار الثاني — إلغاء الرمز عند تسجيل الخروج</h2>
+<p>سُجِّل دخول جديد، ونُسخ رمز الوصول (سُمّي «الرمز أ»)، ثم سُجِّل الخروج من الواجهة، ثم أُعيد استخدام الرمز أ نفسه مباشرةً عبر أداة اختبار واجهات البرمجة.</p>
+
+<table class="data">
+  <thead>
+    <tr><th>#</th><th class="c">الطابع الزمني</th><th>الإجراء</th><th class="c">الفارق عن الخروج</th><th class="c">المتوقّع</th><th class="c">الفعلي</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="c">1</td><td class="c"><span class="num">10:58:02</span></td>
+      <td>تسجيل دخول وإصدار الرمز أ (<span class="mono">jti: 4c1f…a90b</span>)</td>
+      <td class="c">—</td><td class="c">—</td><td class="c"><span class="num">200</span></td>
+    </tr>
+    <tr>
+      <td class="c">2</td><td class="c"><span class="num">11:02:14</span></td>
+      <td><span class="mono">POST /api/v1/auth/logout</span> — تسجيل الخروج من الواجهة</td>
+      <td class="c">—</td><td class="c"><span class="num">204</span></td><td class="c ok"><span class="num">204</span> — ظهرت شاشة «تم تسجيل الخروج»</td>
+    </tr>
+    <tr>
+      <td class="c">3</td><td class="c"><span class="num">11:03:02</span></td>
+      <td><span class="mono">GET /api/v1/profile</span> بالرمز أ نفسه (<span class="mono">Authorization: Bearer</span>)</td>
+      <td class="c">+<span class="num">48</span> ثانية</td>
+      <td class="c"><span class="num">401</span> Unauthorized</td>
+      <td class="c bad"><span class="num">200</span> — أُعيد ملف المستخدم كاملاً</td>
+    </tr>
+    <tr>
+      <td class="c">4</td><td class="c"><span class="num">11:31:40</span></td>
+      <td><span class="mono">GET /api/v1/applications/me</span> بالرمز أ</td>
+      <td class="c">+<span class="num">29</span> دقيقة</td>
+      <td class="c"><span class="num">401</span></td>
+      <td class="c bad"><span class="num">200</span> — أُعيدت قائمة الطلبات</td>
+    </tr>
+    <tr>
+      <td class="c">5</td><td class="c"><span class="num">14:05:19</span></td>
+      <td><span class="mono">PATCH /api/v1/profile</span> — <b>تعديل رقم الجوال</b> بالرمز أ</td>
+      <td class="c">+<span class="num">3</span> ساعات</td>
+      <td class="c"><span class="num">401</span></td>
+      <td class="c bad"><span class="num">200</span> — <b>نُفِّذ التعديل فعلاً وحُفظ</b></td>
+    </tr>
+    <tr>
+      <td class="c">6</td><td class="c"><span class="num">22:59:10</span></td>
+      <td><span class="mono">GET /api/v1/profile</span> بالرمز أ</td>
+      <td class="c">+<span class="num">11</span>س <span class="num">57</span>د</td>
+      <td class="c"><span class="num">401</span></td>
+      <td class="c bad"><span class="num">200</span></td>
+    </tr>
+    <tr>
+      <td class="c">7</td><td class="c"><span class="num">23:14:52</span></td>
+      <td><span class="mono">GET /api/v1/profile</span> بالرمز أ</td>
+      <td class="c">+<span class="num">12</span>س <span class="num">13</span>د</td>
+      <td class="c"><span class="num">401</span></td>
+      <td class="c warn"><span class="num">401</span> — بانتهاء عمر الرمز (<span class="num">43200</span>ث) لا بالخروج</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="6">النتيجة: ظلّ الرمز صالحاً <span class="num">12</span> ساعة و<span class="num">12</span> دقيقة بعد تسجيل الخروج، وأمكن به تنفيذ عملية <b>كتابة</b> لا قراءة فقط. <b>إلغاء الرمز عند الخروج غير منفَّذ.</b></td></tr>
+  </tfoot>
+</table>
+
+<pre class="cfg">REQ  POST /api/v1/auth/logout HTTP/1.1              [2026-11-04 11:02:14 +03]
+RES  HTTP/1.1 204 No Content
+     Set-Cookie: ABDAA_SID=; Path=/; Max-Age=0      # حُذف من المتصفح فقط
+     # لا استدعاء لقائمة إلغاء، ولا تغيير لحالة الرمز في الخادم
+
+REQ  PATCH /api/v1/profile HTTP/1.1                 [2026-11-04 14:05:19 +03]
+     Authorization: Bearer eyJhbGciOiJIUzI1NiIs...  # الرمز أ — بعد الخروج بـ 3 ساعات
+     {"mobile": "+9665XXXXXX99"}
+
+RES  HTTP/1.1 200 OK                                [2026-11-04 14:05:19 +03]
+     {"updated": true, "mobile": "+9665XXXXXX99", "updated_at": "2026-11-04T14:05:19+03:00"}
+     # تعديل فعلي على بيانات مستخدم برمز جلسة مُسجَّل خروجه</pre>
+<p class="cap">مقتطف رقم ٢ — استجابة تسجيل الخروج، ثم عملية كتابة ناجحة بالرمز ذاته بعد ثلاث ساعات. (أُعيد رقم الجوال إلى قيمته الأصلية في <span class="num">14:11</span>.)</p>
+
+<h2>٥. الاختبار الثالث — رايات ملف الجلسة</h2>
+<table class="data">
+  <thead>
+    <tr><th>الراية</th><th class="c">المطلوب</th><th class="c">الموجود فعلاً</th><th class="c">النتيجة</th><th>الأثر</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="mono">HttpOnly</span></td><td class="c">مضبوطة</td><td class="c bad">غائبة</td><td class="c bad">مخالف</td>
+      <td>الملف مقروء من نصوص الصفحة — سرقة الجلسة عبر XSS</td>
+    </tr>
+    <tr>
+      <td><span class="mono">Secure</span></td><td class="c">مضبوطة</td><td class="c bad">غائبة</td><td class="c bad">مخالف</td>
+      <td>يُرسل على اتصال غير مشفّر إن حدث، فيُعترض</td>
+    </tr>
+    <tr>
+      <td><span class="mono">SameSite</span></td><td class="c"><span class="mono">Lax</span> أو <span class="mono">Strict</span></td><td class="c bad"><span class="mono">None</span></td><td class="c bad">مخالف</td>
+      <td>يُرسل مع طلبات من مواقع أخرى — تمكين CSRF</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5">الرايات المفحوصة: <span class="num">3</span> — المطابقة: <span class="num">0</span> — المخالفة: <span class="num">3</span>.</td></tr>
+  </tfoot>
+</table>
+
+<pre class="cfg">RES  HTTP/1.1 200 OK                                [2026-11-04 10:58:02 +03]
+     Set-Cookie: ABDAA_SID=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...; Path=/; SameSite=None
+     #            ^ لا HttpOnly   ^ لا Secure   ^ SameSite=None
+
+&gt; document.cookie        // في وحدة تحكّم المتصفح، صفحة لوحة المستخدم
+"ABDAA_SID=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0LmF1ZGl0MTEi..."
+# رمز الجلسة مقروء بالكامل من نصوص الصفحة</pre>
+
+<h2>٦. ملخّص الاستثناءات المرصودة</h2>
+<table class="data">
+  <thead>
+    <tr><th>#</th><th>عنصر الضابط كما وصفته الإدارة</th><th class="c">المطلوب</th><th class="c">المُنفَّذ فعلاً</th><th class="c">النتيجة</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1</td><td>انتهاء الجلسة بعد <span class="num">30</span> دقيقة خمول</td><td class="c"><span class="num">30</span> دقيقة</td><td class="c bad">لا مهلة خمول (<span class="mono">null</span>)</td><td class="c bad">غير منفَّذ</td></tr>
+    <tr><td class="c">2</td><td>إلغاء الرمز فور تسجيل الخروج</td><td class="c">إبطال فوري في الخادم</td><td class="c bad">حذف من المتصفح فقط</td><td class="c bad">غير منفَّذ</td></tr>
+    <tr><td class="c">3</td><td>حماية ملف الجلسة</td><td class="c"><span class="num">3</span> رايات</td><td class="c bad"><span class="num">0</span> من <span class="num">3</span></td><td class="c bad">غير منفَّذ</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5">عناصر الضابط المفحوصة: <span class="num">3</span> — المنفَّذة: <span class="num">0</span> — المخالفة: <span class="num">3</span> (<span class="num">100%</span>).</td></tr>
+  </tfoot>
+</table>
+
+<div class="note red">
+  <b>خلاصة الحزمة:</b> أظهرت التهيئة وإعادة الأداء معاً أن الضابط الموصوف — مهلة خمول <span class="num">30</span> دقيقة وإلغاء الرمز عند الخروج — <b>غير قائم في النظام</b>: الجلسة صَمدت <span class="num">4</span> ساعات من الخمول التام، والرمز بقي صالحاً <span class="num">12</span> ساعة بعد تسجيل الخروج وأمكن به تعديل بيانات مستخدم فعلياً، ورايات ملف الجلسة الثلاث غائبة أو مخالفة. والاختبار من نوع إعادة الأداء على سيناريو موحّد، فنتيجته تمتدّ إلى جميع جلسات المنصة لا إلى عينة منها، لأن الإعداد مركزي واحد.
+  <br><br>
+  وقد أُبلغت إدارة تطوير التطبيقات بالنتيجة في <span class="num">05/11/2026</span> (بريد مرجعه <span class="mono">DEV-NOTIF-2026-1105</span>)، وأفادت بأن معالجة مهلة الخمول وقائمة الإلغاء مُدرجة في إصدار <span class="mono">prod-2027.01</span> ولم تُنفَّذ حتى تاريخ هذه الحزمة.
+</div>
+
+<div class="sign">
+  <table>
+    <tr>
+      <td><span class="role">نفّذ الاختبار</span>أ. محمد بن علي الدوسري<br>مراجع داخلي — إدارة المراجعة الداخلية<div class="line">التوقيع / التاريخ: 04/11/2026</div></td>
+      <td><span class="role">شهد على الاختبار وأقرّ بنتائجه</span>م. عبدالرحمن بن خالد الزهراني<br>رئيس قسم تطوير التطبيقات<div class="line">التوقيع / التاريخ: 05/11/2026</div></td>
+      <td><span class="role">أقرّ بالاستلام</span>م. فهد بن سعد العتيبي<br>مدير أمن المعلومات<div class="line">التوقيع / التاريخ: 05/11/2026</div></td>
+    </tr>
+  </table>
+</div>
+
+<div class="foot">
+  <span>وزارة الثقافة — الإدارة العامة لتقنية المعلومات</span>
+  <span>IT-SEC-EVD-2026-003 · PBC-03 · ITGC-03</span>
+</div>
+
+</body>
+</html>

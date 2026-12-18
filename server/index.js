@@ -9,8 +9,10 @@ import { runEvidenceCheck, validateEvidenceRequest } from "../client/api/_eviden
 // فيتطابق سلوك التطوير مع الإنتاج بلا سطر منطق مكرّر.
 import actionsHandler from "../client/api/actions.js";
 import digestHandler from "../client/api/digest.js";
-import sendEmailHandler from "../client/api/send-email.js";
 import cronDailyHandler from "../client/api/cron/daily.js";
+import agentHandler from "../client/api/agent.js";
+import controlTestHandler from "../client/api/control-test.js";
+import { mailerStatus, sendMail, verifyMailer, describeMailError } from "./mailer.js";
 
 // override: true لأن النظام قد يحتوي ANTHROPIC_API_KEY فارغاً مسبقاً يحجب قيمة .env
 dotenv.config({ override: true });
@@ -162,7 +164,59 @@ app.post("/api/evidence", async (req, res) => {
 // المرحلة 5: تخزين مشترك + مشغّل يومي + إرسال فعلي
 app.all("/api/actions", (req, res) => actionsHandler(req, res));
 app.get("/api/digest", (req, res) => digestHandler(req, res));
-app.all("/api/send-email", (req, res) => sendEmailHandler(req, res));
+// حلقة الأدوات — يتشاركها كل الوكلاء
+app.post("/api/agent", (req, res) => agentHandler(req, res));
+app.post("/api/control-test", (req, res) => controlTestHandler(req, res));
+// الإرسال المحلي عبر SMTP — يحلّ محل نسخة Resend المخصّصة لـ Vercel.
+// الوكيل التلقائي يستخدم هذا المسار، وهو موجود على الجهاز المحلي فقط.
+// requiresToken: false — بوابة الرمز تخصّ النشر العام على Vercel وحده.
+// الخادم المحلي لا يصل إليه إلا من على الجهاز، فلا معنى لطلب رمز هنا.
+app.get("/api/send-email", (_req, res) =>
+  res.json({ ...mailerStatus(), requiresToken: false })
+);
+
+app.post("/api/send-email", async (req, res) => {
+  const status = mailerStatus();
+  if (!status.enabled) {
+    return res.status(501).json({
+      error:
+        "الإرسال غير مهيأ. اضبط SMTP_HOST و SMTP_USER و SMTP_PASS و MAIL_TO في ملف server/.env.",
+      enabled: false,
+    });
+  }
+
+  const { subject, html, intendedTo, intendedName } = req.body || {};
+  if (typeof subject !== "string" || !subject.trim()) {
+    return res.status(400).json({ error: "موضوع الرسالة مطلوب." });
+  }
+  if (typeof html !== "string" || html.length < 20) {
+    return res.status(400).json({ error: "نص الرسالة مطلوب." });
+  }
+
+  try {
+    const info = await sendMail({ subject, html, intendedTo, intendedName });
+    console.log(`✓ أُرسلت إلى ${status.to} — ${subject}`);
+    res.json({ ok: true, id: info.messageId, to: status.to });
+  } catch (err) {
+    console.error("SMTP error:", err?.message || err);
+    res.status(502).json({ error: describeMailError(err) });
+  }
+});
+
+// فحص بيانات الاعتماد دون إرسال — يستخدمه زر «اختبر الاتصال»
+app.get("/api/mail-check", async (_req, res) => {
+  const status = mailerStatus();
+  if (!status.enabled) {
+    return res.status(501).json({ ok: false, error: "الإرسال غير مهيأ.", ...status });
+  }
+  try {
+    await verifyMailer();
+    res.json({ ok: true, ...status });
+  } catch (err) {
+    res.status(502).json({ ok: false, error: describeMailError(err), ...status });
+  }
+});
+
 app.get("/api/cron/daily", (req, res) => cronDailyHandler(req, res));
 
 app.listen(PORT, () => {

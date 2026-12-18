@@ -1,11 +1,12 @@
 import { NavLink } from "react-router-dom";
+import { Logo } from "./Logo";
 import {
   LayoutDashboard,
   Table2,
   GitCompareArrows,
   ClipboardList,
   ListChecks,
-  Sparkles,
+  UserCog,
 } from "lucide-react";
 
 const links = [
@@ -14,6 +15,7 @@ const links = [
   { to: "/comparison", label: "المقارنة والتحليل", icon: GitCompareArrows, end: false, short: "المقارنة" },
   { to: "/follow-up", label: "تقرير المتابعة", icon: ClipboardList, end: false, short: "المتابعة" },
   { to: "/actions", label: "الإجراءات التصحيحية", icon: ListChecks, end: false, short: "الإجراءات" },
+  { to: "/auditor", label: "المراجع الذكي", icon: UserCog, end: false, short: "المراجع" },
 ];
 
 /** الشريط الجانبي (يمين، RTL) — يظهر على الشاشات المتوسطة فأكبر */
@@ -21,11 +23,9 @@ export function Sidebar() {
   return (
     <aside className="hidden md:flex flex-col w-60 shrink-0 bg-navy text-white min-h-screen sticky top-0">
       <div className="flex items-center gap-2 px-5 h-16 border-b border-white/10">
-        <div className="w-9 h-9 rounded-lg bg-gold flex items-center justify-center text-navy font-bold">
-          <Sparkles size={18} />
-        </div>
+        <Logo size={48} />
         <div className="leading-tight">
-          <p className="font-bold text-sm">Audit AI</p>
+          <p className="font-bold text-sm">مِرْقاب</p>
           <p className="text-[11px] text-white/60">مساعد المراجعة</p>
         </div>
       </div>
@@ -39,7 +39,7 @@ export function Sidebar() {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${
                 isActive
-                  ? "bg-white/15 text-white font-semibold"
+                  ? "bg-accent-600 text-white font-semibold"
                   : "text-white/70 hover:bg-white/10 hover:text-white"
               }`
             }

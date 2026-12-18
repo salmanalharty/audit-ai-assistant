@@ -5,7 +5,8 @@ export function KpiCard({
   value,
   sub,
   icon,
-  accent = "#1f3864",
+  accent = "#0f2837",
+  stripe,
   children,
 }: {
   label: string;
@@ -13,10 +14,15 @@ export function KpiCard({
   sub?: ReactNode;
   icon?: ReactNode;
   accent?: string;
+  /** خيط علوي — يتبع لون المؤشر افتراضياً فيحمل المعنى لا الزينة. */
+  stripe?: string;
   children?: ReactNode;
 }) {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/70 shadow-sm p-5 flex items-center gap-4 animate-fade-in-up">
+    <div
+      className="bg-white rounded-2xl border border-slate-200/70 shadow-sm p-5 flex items-center gap-4 animate-fade-in-up overflow-hidden relative"
+      style={{ borderTop: `3px solid ${stripe ?? accent}` }}
+    >
       {children ? (
         children
       ) : (

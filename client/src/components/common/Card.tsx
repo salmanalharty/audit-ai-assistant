@@ -20,7 +20,7 @@ export function Card({
       {(title || action) && (
         <header className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            {icon && <span className="text-gold">{icon}</span>}
+            {icon && <span className="text-accent">{icon}</span>}
             {title && (
               <h3 className="font-semibold text-navy text-[15px]">{title}</h3>
             )}

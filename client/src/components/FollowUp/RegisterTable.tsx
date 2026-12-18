@@ -79,8 +79,8 @@ function exportPDF(obs: FollowUpObservation[]) {
     .join("");
   const html = `<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>تقرير المتابعة</title>
   <style>body{font-family:'IBM Plex Sans Arabic',Arial,sans-serif;padding:24px;color:#1e293b}
-  h1{color:#1f3864;font-size:18px}table{width:100%;border-collapse:collapse;font-size:10px}
-  th,td{border:1px solid #cbd5e1;padding:4px 5px;text-align:right}th{background:#1f3864;color:#fff}
+  h1{color:#0f2837;font-size:18px}table{width:100%;border-collapse:collapse;font-size:10px}
+  th,td{border:1px solid #cbd5e1;padding:4px 5px;text-align:right}th{background:#0f2837;color:#fff}
   tr:nth-child(even){background:#f1f5f9}</style></head><body>
   <h1>تقرير متابعة الملاحظات (${obs.length} ملاحظة)</h1>
   <table><thead><tr><th>المعرّف</th><th>السنة</th><th>العملية</th><th>الإدارة</th><th>العنوان</th>

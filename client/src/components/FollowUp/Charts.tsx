@@ -188,7 +188,7 @@ export function ClosureTrendChart({ all, years }: { all: FollowUpObservation[]; 
         <Tooltip contentStyle={tip} />
         <Legend wrapperStyle={{ fontSize: 12 }} />
         <Line yAxisId="left" type="monotone" dataKey="closureRate" name="نسبة الإغلاق %" stroke="#10b981" strokeWidth={2.5} dot={{ r: 3 }} />
-        <Line yAxisId="right" type="monotone" dataKey="total" name="إجمالي الملاحظات" stroke="#1f3864" strokeWidth={2} strokeDasharray="5 4" dot={{ r: 3 }} />
+        <Line yAxisId="right" type="monotone" dataKey="total" name="إجمالي الملاحظات" stroke="#0f2837" strokeWidth={2} strokeDasharray="5 4" dot={{ r: 3 }} />
       </LineChart>
     </ResponsiveContainer>
   );
