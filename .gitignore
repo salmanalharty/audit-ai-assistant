@@ -8,3 +8,6 @@ tsconfig.node.tsbuildinfo
 
 # ملفات العرض والفيلم — محلّية، لا تُرفع
 presentation/
+
+.vercel
+.env*
