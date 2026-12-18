@@ -9,5 +9,9 @@ tsconfig.node.tsbuildinfo
 # ملفات العرض والفيلم — محلّية، لا تُرفع
 presentation/
 
+# أدوات Vercel المحلية
 .vercel
-.env*
+.env.local
+.env.*.local
+# استثناء صريح: ملف التوثيق يبقى مرفوعاً
+!**/.env.example
